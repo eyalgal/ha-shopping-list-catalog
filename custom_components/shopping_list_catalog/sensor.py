@@ -11,7 +11,7 @@ from homeassistant.util import slugify
 
 from . import CatalogConfigEntry
 from .catalog import CatalogStore, count_products
-from .const import ATTR_CATALOG, ATTR_MISSING, ATTR_PURCHASES, ATTR_SUGGESTIONS
+from .const import ATTR_CATALOG, ATTR_MISSING, ATTR_PURCHASES, ATTR_SUGGESTIONS, ATTR_WALK_ORDER
 
 
 def catalog_object_id(title: str) -> str:
@@ -38,7 +38,7 @@ class CatalogSensor(SensorEntity):
     _attr_icon = "mdi:cart-variant"
     _attr_native_unit_of_measurement = "products"
     # Large catalogs exceed the recorder's attribute size limit.
-    _unrecorded_attributes = frozenset({ATTR_CATALOG, ATTR_SUGGESTIONS, ATTR_MISSING})
+    _unrecorded_attributes = frozenset({ATTR_CATALOG, ATTR_SUGGESTIONS, ATTR_MISSING, ATTR_WALK_ORDER})
 
     def __init__(self, entry: CatalogConfigEntry) -> None:
         self._store: CatalogStore = entry.runtime_data.catalog
@@ -64,15 +64,18 @@ class CatalogSensor(SensorEntity):
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
-        """The catalog map, read by the card's catalog_attribute, plus purchase count and suggestions."""
+        """The catalog map, read by the card's catalog_attribute, plus purchase count, suggestions, and walk order."""
         if self._store.data is None:
             return None
-        return {
+        attributes = {
             ATTR_CATALOG: self._store.data,
             ATTR_PURCHASES: len(self._history.purchases),
             ATTR_SUGGESTIONS: self._history.suggestions,
             ATTR_MISSING: self._history.missing,
         }
+        if self._history.walk_order is not None:
+            attributes[ATTR_WALK_ORDER] = self._history.walk_order
+        return attributes
 
 
 class SuggestionsSensor(SensorEntity):
