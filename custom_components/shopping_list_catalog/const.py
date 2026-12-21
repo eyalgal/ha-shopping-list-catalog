@@ -19,6 +19,7 @@ ATTR_CATALOG = "catalog"
 ATTR_PURCHASES = "purchases_logged"
 ATTR_SUGGESTIONS = "suggestions"
 ATTR_MISSING = "missing_products"
+ATTR_WALK_ORDER = "walk_order"
 
 SCAN_INTERVAL = timedelta(seconds=30)
 MAX_CATALOG_BYTES = 1_000_000

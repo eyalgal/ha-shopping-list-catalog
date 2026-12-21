@@ -22,6 +22,7 @@ from homeassistant.util import dt as dt_util
 from .const import DOMAIN
 from .matching import canonical_purchases, catalog_index, find_candidates, split_quantity
 from .predict import suggest
+from .walk import learn_walk_order
 
 if TYPE_CHECKING:
     from .catalog import CatalogStore
@@ -105,6 +106,7 @@ class PurchaseHistory:
         self.purchases: list[dict[str, Any]] = []
         self.suggestions: dict[str, dict[str, Any]] = {}
         self.missing: list[dict[str, Any]] = []
+        self.walk_order: dict[str, Any] | None = None
         self.dismissed: list[str] = []
         self._snapshots: dict[str, Snapshot] = {}
         self._backfilled: list[str] = []
@@ -290,9 +292,11 @@ class PurchaseHistory:
         names, _products = catalog_index(self._catalog_data())
         suggestions = suggest(canonical_purchases(self.purchases, names), dt_util.now().date())
         candidates = self.candidates()
-        changed = suggestions != self.suggestions or candidates != self.missing
+        walk_order = learn_walk_order(self.purchases, self._catalog_data())
+        changed = suggestions != self.suggestions or candidates != self.missing or walk_order != self.walk_order
         self.suggestions = suggestions
         self.missing = candidates
+        self.walk_order = walk_order
         return changed
 
     @callback

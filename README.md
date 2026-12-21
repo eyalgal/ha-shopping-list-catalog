@@ -8,6 +8,7 @@ Product catalogs for [Shopping List Card](https://github.com/eyalgal/ha-shopping
 
 - **Suggests what to buy:** learns from the items you check off, so the card's **Suggested** filter shows what you usually need around now (Shopping List Card 3.2.0 or later).
 - **Finds what's missing:** things you keep buying that aren't products yet appear on the card, ready to add to the list or the catalog (Shopping List Card 3.3.0 or later).
+- **Learns your store's order:** the order you check items off follows your walk through the store, so each catalog learns it and the card can sort your list that way (Shopping List Card 3.4.0 or later).
 - One sensor per catalog, such as `sensor.shopping_catalog_trader_joes` and `sensor.shopping_catalog_costco`.
 - No `command_line` sensor or `json_attributes` list to keep in sync. New categories appear immediately.
 - Edit categories, products, and variants from the card's editor (Shopping List Card 3.1.0 or later).
@@ -17,10 +18,10 @@ Product catalogs for [Shopping List Card](https://github.com/eyalgal/ha-shopping
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=eyalgal&repository=ha-shopping-list-catalog&category=integration)
 
-1. Use the button above, or open HACS, search for **Shopping List Catalog**, and download it.
+1. Use the button above, or open **Settings > Marketplace** (fka HACS), search for **Shopping List Catalog**, and download it.
 2. Restart Home Assistant.
 
-If the integration doesn't appear in the HACS search, add it as a custom repository: in HACS open the three-dot menu > **Custom repositories**, add `https://github.com/eyalgal/ha-shopping-list-catalog` as an **Integration**, then download **Shopping List Catalog**.
+If the integration doesn't appear in the Marketplace (fka HACS) search, add it from its link: in **Settings > Marketplace**, select **Add from link** in the upper-right corner, enter `eyalgal/ha-shopping-list-catalog`, select **Add**, and then download **Shopping List Catalog**.
 
 ## Add a Catalog
 
@@ -74,6 +75,15 @@ From the history, each catalog suggests what you probably need now. An item is s
 An item you check off on at least two different days that isn't in the catalog appears in the Shopping List Card's **Not in the catalog yet** section (3.3.0 or later), at the bottom of the catalog by default. Anyone can add it to the shopping list. Administrators can add it to the catalog in the category they choose, or as a variant when the name looks like one of an existing product, such as `Mini cucumbers` for Cucumber or `Chicken wings` for Chicken, and can choose **Don't suggest** for items they never want offered. The same list is in the card editor's **Edit products**.
 
 The catalog sensor's `missing_products` attribute holds these items with how many times and when they were last bought.
+
+### Store Order
+
+The order you check items off in the store follows your walk through it, so each catalog also learns the store's order. Check-offs less than 30 minutes apart make up one trip. Trips with at least 8 catalog products are used, or a quarter of the catalog's products (at least 3) for a small catalog, such as a warehouse store's.
+
+- Categories are ordered by where in a trip their products are usually checked off. A product seen in at least 5 trips that is usually checked off well away from the rest of its category gets its own place, such as fresh cilantro picked up with the vegetables.
+- A catalog with a single category orders its products instead, each once it has been seen in 2 trips. Products not seen yet follow in catalog order.
+- After at least 3 such trips, the catalog sensor's `walk_order` attribute holds `order`, a list of categories and products ready for the card's `store_order`, and `trips`, how many trips it was learned from. It updates with the history.
+- In the Shopping List Card (3.4.0 or later), **Store order > Use learned order** in the card editor copies it to the card. The card then sorts your list in that order.
 
 ## Moving From the command_line Sensor
 
