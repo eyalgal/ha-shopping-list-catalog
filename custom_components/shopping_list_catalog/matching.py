@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import re
 import statistics
+import unicodedata
 from collections import defaultdict
 from typing import Any
 
@@ -41,9 +42,20 @@ def _singular(word: str) -> str:
     return word[:-1] if word.endswith("s") else word
 
 
+# Acute, grave, and circumflex accents are mixed up in loan words such as crème and café. Other marks make
+# letters of their own, such as the Swedish å and ö, so mål and mal stay different.
+_LOOSE_ACCENTS = {"\u0300", "\u0301", "\u0302"}
+
+
+def fold_accents(text: str) -> str:
+    """Drop acute, grave, and circumflex accents, so crème and creme are the same."""
+    decomposed = unicodedata.normalize("NFD", text)
+    return unicodedata.normalize("NFC", "".join(char for char in decomposed if char not in _LOOSE_ACCENTS))
+
+
 def match_key(name: str) -> str:
-    """Compare names ignoring case, spacing, and simple plurals."""
-    return " ".join(_singular(word) for word in name.lower().replace(" - ", " | ").split())
+    """Compare names ignoring case, spacing, simple plurals, and acute, grave, and circumflex accents."""
+    return " ".join(_singular(word) for word in fold_accents(name.lower()).replace(" - ", " | ").split())
 
 
 def _variants(types: Any) -> list[str]:
