@@ -11,6 +11,7 @@ from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
 from custom_components.shopping_list_catalog.const import DOMAIN
+from custom_components.shopping_list_catalog.history import PurchaseHistory
 from custom_components.shopping_list_catalog.matching import (
     add_to_catalog,
     canonical_purchases,
@@ -57,6 +58,16 @@ def bought(name: str, days_ago: int, quantity: int = 1) -> dict:
 )
 def test_split_quantity(summary, expected) -> None:
     assert split_quantity(summary) == expected
+
+
+def test_match_key_ignores_loose_accents_but_keeps_letters_of_their_own() -> None:
+    assert {match_key(name) for name in ["créme fraiche", "crème fraiche", "Crème Fraîche", "creme fraiche"]} == {
+        "creme fraiche"
+    }
+    assert match_key("Café") == match_key("cafe")
+    assert match_key("mal") != match_key("mål")
+    assert match_key("mjöl") != match_key("mjol")
+    assert match_key("jalapeño") != match_key("jalapeno")
 
 
 def test_match_key_ignores_case_spacing_and_plurals() -> None:
@@ -278,3 +289,16 @@ async def test_missing_products_on_the_sensor_can_be_added_from_the_card(
     await _settle(hass)
     assert [item["name"] for item in hass.states.get(SENSOR).attributes["missing_products"]] == ["Kale"]
     assert entry.runtime_data.history.dismissed == []
+
+
+async def test_dismissals_saved_with_accents_still_apply(hass: HomeAssistant) -> None:
+    history = PurchaseHistory(hass, "entry", [])
+
+    async def saved() -> dict:
+        return {"dismissed": ["crème brûlée", "creme brulee", "bamba"]}
+
+    history._store.async_load = saved
+    await history.async_load()
+    assert history.dismissed == ["creme brulee", "bamba"]
+    history.async_restore("crème brûlée")
+    assert history.dismissed == ["bamba"]

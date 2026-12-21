@@ -68,7 +68,7 @@ From the history, each catalog suggests what you probably need now. An item is s
 - The catalog sensor's `suggestions` attribute maps each suggested item to `last` (date), `since` (days ago), `every` (usual days between purchases), and `quantity` (usual amount), most overdue first. The Shopping List Card's **Suggested** filter (3.2.0 or later) reads it.
 - A second sensor, for example `sensor.shopping_catalog_supermarket_suggested`, counts the suggestions and lists them in its `items` attribute, which is handy for notifications.
 - Suggestions update whenever a purchase is logged, when the catalog changes, and hourly.
-- Purchases are matched to catalog products ignoring case and simple plurals, and amounts typed after the name count as quantities, so `Pears`, `Pear (2)`, and `Pear 2` are all the catalog's Pear.
+- Purchases are matched to catalog products ignoring case, simple plurals, and acute, grave, and circumflex accents, and amounts typed after the name count as quantities, so `Pears`, `Pear (2)`, and `Pear 2` are all the catalog's Pear, and `creme fraiche` is its `Crème fraîche`. Letters such as å, ö, ü, and ñ still tell names apart.
 
 ### Products Missing From the Catalog
 
