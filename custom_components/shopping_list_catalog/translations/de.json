@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Einkaufskatalog hinzufügen",
+        "description": "Jeder Katalog ist eine JSON-Datei mit eigenem Sensor, zum Beispiel einer pro Geschäft. Richte eine Shopping List Card im Katalog-Modus auf den Sensor.",
+        "data": {
+          "name": "Name",
+          "source": "Beginnen mit"
+        },
+        "data_description": {
+          "name": "Zum Beispiel Costco. Trader Joe's erstellt sensor.shopping_catalog_trader_joes.",
+          "source": "Neue Kataloge werden im Ordner shopping_catalogs deines Konfigurationsverzeichnisses gespeichert."
+        }
+      },
+      "existing": {
+        "title": "Eine vorhandene JSON-Datei verwenden",
+        "description": "Gib einen Pfad innerhalb deines Konfigurationsverzeichnisses ein. Die Datei behält ihren Inhalt und wird direkt bearbeitet.",
+        "data": {
+          "path": "Dateipfad"
+        },
+        "data_description": {
+          "path": "Relativ zum Konfigurationsverzeichnis, zum Beispiel shopping_items.json."
+        }
+      },
+      "copy": {
+        "title": "Einen Katalog kopieren",
+        "description": "Der neue Katalog beginnt mit einer Kopie der Produkte des gewählten Katalogs. Spätere Änderungen an einem wirken sich nicht auf den anderen aus.",
+        "data": {
+          "catalog": "Katalog"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Gib einen Namen mit Buchstaben oder Zahlen ein.",
+      "copy_unavailable": "Dieser Katalog ist nicht mehr verfügbar.",
+      "file_exists": "{path} existiert bereits. Wähle Vorhandene JSON-Datei, um sie zu verwenden.",
+      "invalid_path": "Gib eine .json-Datei innerhalb des Konfigurationsverzeichnisses ein.",
+      "file_not_found": "Die Datei wurde nicht gefunden.",
+      "cannot_read": "Die Datei konnte nicht gelesen werden.",
+      "invalid_catalog": "Die Datei ist kein gültiger Katalog: {error}"
+    },
+    "abort": {
+      "already_configured": "Diese Katalogdatei ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Von Einkaufslisten lernen",
+        "description": "Einträge, die auf diesen To-do-Listen abgehakt werden, werden als Einkäufe gespeichert, damit der Katalog lernt, was du wie oft kaufst. Der Verlauf wird im Speicher von Home Assistant abgelegt und nicht bereinigt.",
+        "data": {
+          "todo_lists": "To-do-Listen"
+        },
+        "data_description": {
+          "todo_lists": "Meist die Liste, zu der die Karten dieses Katalogs hinzufügen. Wird eine Einkaufsliste-Liste zum ersten Mal gewählt, werden ihre abgehakten Einträge des letzten Monats aus dem Recorder importiert."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Beispielprodukte",
+        "empty": "Leerer Katalog",
+        "existing": "Vorhandene JSON-Datei",
+        "copy": "Kopie eines anderen Katalogs"
+      }
+    }
+  }
+}

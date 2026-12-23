@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from homeassistant import config_entries
@@ -10,7 +11,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.shopping_list_catalog.const import DOMAIN, STARTER_CATALOG
+from custom_components.shopping_list_catalog.const import DOMAIN, STARTER_CATALOGS, starter_catalog
 
 from .conftest import CATALOG, write_json
 
@@ -21,12 +22,22 @@ async def _start(hass: HomeAssistant, name: str, source: str):
     return await hass.config_entries.flow.async_configure(result["flow_id"], {"name": name, "source": source})
 
 
+def _sources(result) -> list[str]:
+    return result["data_schema"].schema["source"].config["options"]
+
+
 async def test_starter_catalog(hass: HomeAssistant, config_dir: Path) -> None:
-    result = await _start(hass, "Trader Joe's", "starter")
+    form = await hass.config_entries.flow.async_init(DOMAIN, context={"source": config_entries.SOURCE_USER})
+    # Copying is only offered once there is a catalog to copy.
+    assert _sources(form) == ["starter", "empty", "existing"]
+    assert form["data_schema"].schema["source"].config["translation_key"] == "source"
+    result = await hass.config_entries.flow.async_configure(
+        form["flow_id"], {"name": "Trader Joe's", "source": "starter"}
+    )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Trader Joe's"
     assert result["data"] == {"path": "shopping_catalogs/trader_joes.json"}
-    assert json.loads((config_dir / "shopping_catalogs" / "trader_joes.json").read_text()) == STARTER_CATALOG
+    assert json.loads((config_dir / "shopping_catalogs" / "trader_joes.json").read_text()) == STARTER_CATALOGS["en"]
     await hass.async_block_till_done()
     assert hass.states.get("sensor.shopping_catalog_trader_joes").state == "5"
 
@@ -38,8 +49,22 @@ async def test_empty_catalog(hass: HomeAssistant, config_dir: Path) -> None:
     assert hass.states.get("sensor.shopping_catalog_costco").state == "0"
 
 
+async def test_starter_products_follow_the_home_assistant_language(hass: HomeAssistant, config_dir: Path) -> None:
+    hass.config.language = "nl"
+    result = await _start(hass, "Albert Heijn", "starter")
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert json.loads((config_dir / "shopping_catalogs" / "albert_heijn.json").read_text()) == STARTER_CATALOGS["nl"]
+    assert starter_catalog("es-MX") == STARTER_CATALOGS["es"]
+    assert starter_catalog("ja") == STARTER_CATALOGS["en"]
+    assert {len(catalog) for catalog in STARTER_CATALOGS.values()} == {2}
+
+
 async def test_copy_from_another_catalog(hass: HomeAssistant, loaded_entry: MockConfigEntry, config_dir: Path) -> None:
-    result = await _start(hass, "Ralphs", f"copy:{loaded_entry.entry_id}")
+    result = await _start(hass, "Ralphs", "copy")
+    assert result["step_id"] == "copy"
+    options = result["data_schema"].schema["catalog"].config["options"]
+    assert options == [{"value": loaded_entry.entry_id, "label": loaded_entry.title}]
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"catalog": loaded_entry.entry_id})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert json.loads((config_dir / "shopping_catalogs" / "ralphs.json").read_text()) == CATALOG
 
@@ -91,3 +116,22 @@ async def test_same_file_cannot_be_added_twice(hass: HomeAssistant, loaded_entry
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
+
+
+def test_every_translation_has_the_texts_of_strings_json() -> None:
+    root = Path(__file__).parent.parent / "custom_components" / DOMAIN
+
+    def leaves(data: dict, prefix: str = "") -> dict[str, str]:
+        found = {}
+        for key, value in data.items():
+            path = f"{prefix}.{key}" if prefix else key
+            found.update(leaves(value, path) if isinstance(value, dict) else {path: value})
+        return found
+
+    strings = leaves(json.loads((root / "strings.json").read_text()))
+    assert leaves(json.loads((root / "translations" / "en.json").read_text())) == strings
+    placeholders = {key: sorted(re.findall(r"\{(\w+)\}", text)) for key, text in strings.items()}
+    for path in (root / "translations").glob("*.json"):
+        texts = leaves(json.loads(path.read_text()))
+        assert texts.keys() == strings.keys(), path.name
+        assert {key: sorted(re.findall(r"\{(\w+)\}", text)) for key, text in texts.items()} == placeholders, path.name

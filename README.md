@@ -13,6 +13,7 @@ Product catalogs for [Shopping List Card](https://github.com/eyalgal/ha-shopping
 - No `command_line` sensor or `json_attributes` list to keep in sync. New categories appear immediately.
 - Edit categories, products, and variants from the card's editor (Shopping List Card 3.1.0 or later).
 - Saves are atomic, keep the previous version as `<file>.bak`, and never overwrite changes made elsewhere since you opened the editor.
+- Setup is in English, Dutch, French, German, Spanish, and Swedish, following your Home Assistant language.
 
 ## Install
 
@@ -31,10 +32,10 @@ Go to **Settings > Devices & Services > Add Integration > Shopping List Catalog*
 
 | Start from | Result |
 |---|---|
-| Starter products | A small example catalog in `shopping_catalogs/<name>.json` |
+| Starter products | A small example catalog in `shopping_catalogs/<name>.json`, with product names in your Home Assistant language |
 | Empty catalog | An empty catalog in `shopping_catalogs/<name>.json` |
 | Existing JSON file | Uses a file you already have, such as `shopping_items.json`, and edits it in place |
-| Copy of another catalog | Starts with the products of a catalog you already added |
+| Copy of another catalog | Starts with the products of a catalog you already added, chosen in the next step |
 
 Add the integration again for each store. Paths must be `.json` files inside the configuration directory.
 
