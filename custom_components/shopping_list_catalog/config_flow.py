@@ -34,15 +34,16 @@ from .const import (
     CONF_TODO_LISTS,
     DEFAULT_EXISTING_PATH,
     DOMAIN,
-    SOURCE_COPY_PREFIX,
+    SOURCE_COPY,
     SOURCE_EMPTY,
     SOURCE_EXISTING,
     SOURCE_STARTER,
-    STARTER_CATALOG,
+    starter_catalog,
 )
 from .sensor import catalog_object_id
 
 CONF_NAME = "name"
+CONF_CATALOG = "catalog"
 
 
 def _validate_existing_file(config_dir: str, value: str) -> str:
@@ -77,39 +78,20 @@ class CatalogConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors[CONF_NAME] = "invalid_name"
             elif source == SOURCE_EXISTING:
                 return await self.async_step_existing()
+            elif source == SOURCE_COPY:
+                return await self.async_step_copy()
             else:
-                data = self._initial_data(source)
-                if data is None:
-                    errors[CONF_SOURCE] = "copy_unavailable"
-                else:
-                    relative = f"{CATALOG_DIR}/{catalog_object_id(self._name).removeprefix('shopping_catalog_')}.json"
-                    await self.async_set_unique_id(relative)
-                    self._abort_if_unique_id_configured()
-                    path = await self.hass.async_add_executor_job(
-                        resolve_catalog_path, self.hass.config.config_dir, relative
-                    )
-                    if await self.hass.async_add_executor_job(path.exists):
-                        errors["base"] = "file_exists"
-                        placeholders["path"] = relative
-                    else:
-                        await self.hass.async_add_executor_job(write_catalog_file, path, encode_catalog(data))
-                        return self.async_create_entry(title=self._name, data={CONF_PATH: relative})
+                data = starter_catalog(self.hass.config.language) if source == SOURCE_STARTER else {}
+                if result := await self._async_create_new(data, errors, placeholders):
+                    return result
 
-        options = [
-            SelectOptionDict(value=SOURCE_STARTER, label="Starter products"),
-            SelectOptionDict(value=SOURCE_EMPTY, label="Empty catalog"),
-            SelectOptionDict(value=SOURCE_EXISTING, label="Existing JSON file"),
-            *(
-                SelectOptionDict(value=f"{SOURCE_COPY_PREFIX}{entry.entry_id}", label=f"Copy of {entry.title}")
-                for entry in self._async_current_entries(include_ignore=False)
-                if entry.state is ConfigEntryState.LOADED and entry.runtime_data.catalog.data is not None
-            ),
-        ]
+        # The labels come from the translations; values are keys under selector.source.options.
+        sources = [SOURCE_STARTER, SOURCE_EMPTY, SOURCE_EXISTING, *([SOURCE_COPY] if self._copyable() else [])]
         schema = vol.Schema(
             {
                 vol.Required(CONF_NAME, default=self._name): TextSelector(),
                 vol.Required(CONF_SOURCE, default=SOURCE_STARTER): SelectSelector(
-                    SelectSelectorConfig(options=options, mode=SelectSelectorMode.LIST)
+                    SelectSelectorConfig(options=sources, mode=SelectSelectorMode.LIST, translation_key=CONF_SOURCE)
                 ),
             }
         )
@@ -147,21 +129,51 @@ class CatalogConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="existing", data_schema=schema, errors=errors, description_placeholders=placeholders
         )
 
-    def _initial_data(self, source: str) -> dict[str, Any] | None:
-        if source == SOURCE_STARTER:
-            return copy.deepcopy(STARTER_CATALOG)
-        if source == SOURCE_EMPTY:
-            return {}
-        if source.startswith(SOURCE_COPY_PREFIX):
-            entry = self.hass.config_entries.async_get_entry(source.removeprefix(SOURCE_COPY_PREFIX))
-            if (
-                entry
-                and entry.domain == DOMAIN
-                and entry.state is ConfigEntryState.LOADED
-                and entry.runtime_data.catalog.data is not None
+    async def async_step_copy(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Start with the products of a catalog that is already set up."""
+        errors: dict[str, str] = {}
+        placeholders = {"path": ""}
+        if user_input is not None:
+            entry = next((entry for entry in self._copyable() if entry.entry_id == user_input[CONF_CATALOG]), None)
+            if entry is None:
+                errors[CONF_CATALOG] = "copy_unavailable"
+            elif result := await self._async_create_new(
+                copy.deepcopy(entry.runtime_data.catalog.data), errors, placeholders
             ):
-                return copy.deepcopy(entry.runtime_data.catalog.data)
-        return None
+                return result
+        options = [SelectOptionDict(value=entry.entry_id, label=entry.title) for entry in self._copyable()]
+        schema = vol.Schema(
+            {
+                vol.Required(CONF_CATALOG, default=options[0]["value"] if options else vol.UNDEFINED): SelectSelector(
+                    SelectSelectorConfig(options=options, mode=SelectSelectorMode.LIST)
+                )
+            }
+        )
+        return self.async_show_form(
+            step_id="copy", data_schema=schema, errors=errors, description_placeholders=placeholders
+        )
+
+    def _copyable(self) -> list[ConfigEntry]:
+        return [
+            entry
+            for entry in self._async_current_entries(include_ignore=False)
+            if entry.state is ConfigEntryState.LOADED and entry.runtime_data.catalog.data is not None
+        ]
+
+    async def _async_create_new(
+        self, data: dict[str, Any], errors: dict[str, str], placeholders: dict[str, str]
+    ) -> ConfigFlowResult | None:
+        """Write a new catalog file named after the catalog, unless a file is already there."""
+        relative = f"{CATALOG_DIR}/{catalog_object_id(self._name).removeprefix('shopping_catalog_')}.json"
+        await self.async_set_unique_id(relative)
+        self._abort_if_unique_id_configured()
+        path = await self.hass.async_add_executor_job(resolve_catalog_path, self.hass.config.config_dir, relative)
+        if await self.hass.async_add_executor_job(path.exists):
+            errors["base"] = "file_exists"
+            placeholders["path"] = relative
+            return None
+        await self.hass.async_add_executor_job(write_catalog_file, path, encode_catalog(data))
+        return self.async_create_entry(title=self._name, data={CONF_PATH: relative})
 
 
 class CatalogOptionsFlow(OptionsFlow):

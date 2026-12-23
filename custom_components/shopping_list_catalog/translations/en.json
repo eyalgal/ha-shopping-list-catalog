@@ -23,6 +23,13 @@
         "data_description": {
           "path": "Relative to the configuration directory, for example shopping_items.json."
         }
+      },
+      "copy": {
+        "title": "Copy a catalog",
+        "description": "The new catalog starts with a copy of the products of the catalog you choose. Later changes to either one don't affect the other.",
+        "data": {
+          "catalog": "Catalog"
+        }
       }
     },
     "error": {
@@ -49,6 +56,16 @@
         "data_description": {
           "todo_lists": "Usually the list this catalog's cards add to. When a Shopping List list is chosen for the first time, its last month of check-offs is imported from the recorder."
         }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Starter products",
+        "empty": "Empty catalog",
+        "existing": "Existing JSON file",
+        "copy": "Copy of another catalog"
       }
     }
   }

@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ajouter un catalogue de courses",
+        "description": "Chaque catalogue est un fichier JSON avec son propre capteur, par exemple un par magasin. Pointez une Shopping List Card en mode Catalogue vers le capteur.",
+        "data": {
+          "name": "Nom",
+          "source": "Commencer avec"
+        },
+        "data_description": {
+          "name": "Par exemple Costco. Trader Joe's crée sensor.shopping_catalog_trader_joes.",
+          "source": "Les nouveaux catalogues sont enregistrés dans le dossier shopping_catalogs de votre répertoire de configuration."
+        }
+      },
+      "existing": {
+        "title": "Utiliser un fichier JSON existant",
+        "description": "Saisissez un chemin dans votre répertoire de configuration. Le fichier garde son contenu et est modifié sur place.",
+        "data": {
+          "path": "Chemin du fichier"
+        },
+        "data_description": {
+          "path": "Relatif au répertoire de configuration, par exemple shopping_items.json."
+        }
+      },
+      "copy": {
+        "title": "Copier un catalogue",
+        "description": "Le nouveau catalogue commence avec une copie des produits du catalogue choisi. Les modifications ultérieures de l'un n'affectent pas l'autre.",
+        "data": {
+          "catalog": "Catalogue"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Saisissez un nom contenant des lettres ou des chiffres.",
+      "copy_unavailable": "Ce catalogue n'est plus disponible.",
+      "file_exists": "{path} existe déjà. Choisissez Fichier JSON existant pour l'utiliser.",
+      "invalid_path": "Saisissez un fichier .json dans le répertoire de configuration.",
+      "file_not_found": "Le fichier est introuvable.",
+      "cannot_read": "Le fichier n'a pas pu être lu.",
+      "invalid_catalog": "Le fichier n'est pas un catalogue valide : {error}"
+    },
+    "abort": {
+      "already_configured": "Ce fichier de catalogue est déjà configuré."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Apprendre des listes de courses",
+        "description": "Les éléments cochés sur ces listes de tâches sont enregistrés comme achats, pour que le catalogue apprenne ce que vous achetez et à quelle fréquence. L'historique est conservé dans le stockage de Home Assistant et n'est pas purgé.",
+        "data": {
+          "todo_lists": "Listes de tâches"
+        },
+        "data_description": {
+          "todo_lists": "En général, la liste à laquelle les cartes de ce catalogue ajoutent des éléments. Quand une liste de l'intégration Liste de courses est choisie pour la première fois, ses éléments cochés du dernier mois sont importés depuis l'enregistreur."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Produits de départ",
+        "empty": "Catalogue vide",
+        "existing": "Fichier JSON existant",
+        "copy": "Copie d'un autre catalogue"
+      }
+    }
+  }
+}

@@ -23,12 +23,19 @@
         "data_description": {
           "path": "Relatief ten opzichte van de configuratiemap, bijvoorbeeld shopping_items.json."
         }
+      },
+      "copy": {
+        "title": "Een catalogus kopiëren",
+        "description": "De nieuwe catalogus begint met een kopie van de producten van de catalogus die je kiest. Latere wijzigingen in de ene hebben geen invloed op de andere.",
+        "data": {
+          "catalog": "Catalogus"
+        }
       }
     },
     "error": {
       "invalid_name": "Voer een naam in met letters of cijfers.",
       "copy_unavailable": "Die catalogus is niet meer beschikbaar.",
-      "file_exists": "{path} bestaat al. Kies 'Existing JSON file' om het te gebruiken.",
+      "file_exists": "{path} bestaat al. Kies Bestaand JSON-bestand om het te gebruiken.",
       "invalid_path": "Voer een .json-bestand binnen de configuratiemap in.",
       "file_not_found": "Het bestand is niet gevonden.",
       "cannot_read": "Het bestand kon niet worden gelezen.",
@@ -49,6 +56,16 @@
         "data_description": {
           "todo_lists": "Meestal de lijst waaraan de kaarten van deze catalogus items toevoegen. Wordt een lijst van de Boodschappenlijst-integratie voor het eerst gekozen, dan worden de afvinkacties van de afgelopen maand uit de recorder geïmporteerd."
         }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Startproducten",
+        "empty": "Lege catalogus",
+        "existing": "Bestaand JSON-bestand",
+        "copy": "Kopie van een andere catalogus"
       }
     }
   }

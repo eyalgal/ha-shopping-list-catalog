@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lägg till en inköpskatalog",
+        "description": "Varje katalog är en JSON-fil med en egen sensor, till exempel en per butik. Peka ett Shopping List Card i katalogläge mot sensorn.",
+        "data": {
+          "name": "Namn",
+          "source": "Börja med"
+        },
+        "data_description": {
+          "name": "Till exempel Costco. Trader Joe's skapar sensor.shopping_catalog_trader_joes.",
+          "source": "Nya kataloger sparas i mappen shopping_catalogs i din konfigurationskatalog."
+        }
+      },
+      "existing": {
+        "title": "Använd en befintlig JSON-fil",
+        "description": "Ange en sökväg i din konfigurationskatalog. Filen behåller sitt innehåll och redigeras på plats.",
+        "data": {
+          "path": "Sökväg"
+        },
+        "data_description": {
+          "path": "Relativ till konfigurationskatalogen, till exempel shopping_items.json."
+        }
+      },
+      "copy": {
+        "title": "Kopiera en katalog",
+        "description": "Den nya katalogen börjar med en kopia av produkterna i katalogen du väljer. Senare ändringar i den ena påverkar inte den andra.",
+        "data": {
+          "catalog": "Katalog"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Ange ett namn med bokstäver eller siffror.",
+      "copy_unavailable": "Den katalogen är inte längre tillgänglig.",
+      "file_exists": "{path} finns redan. Välj Befintlig JSON-fil för att använda den.",
+      "invalid_path": "Ange en .json-fil i konfigurationskatalogen.",
+      "file_not_found": "Filen hittades inte.",
+      "cannot_read": "Filen kunde inte läsas.",
+      "invalid_catalog": "Filen är inte en giltig katalog: {error}"
+    },
+    "abort": {
+      "already_configured": "Den här katalogfilen är redan konfigurerad."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lär av inköpslistor",
+        "description": "Artiklar som bockas av på de här att göra-listorna sparas som inköp, så att katalogen lär sig vad du köper och hur ofta. Historiken sparas i Home Assistants lagring och rensas inte.",
+        "data": {
+          "todo_lists": "Att göra-listor"
+        },
+        "data_description": {
+          "todo_lists": "Oftast listan som katalogens kort lägger till i. När en lista från integrationen Inköpslista väljs första gången importeras senaste månadens avbockade artiklar från recordern."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Exempelprodukter",
+        "empty": "Tom katalog",
+        "existing": "Befintlig JSON-fil",
+        "copy": "Kopia av en annan katalog"
+      }
+    }
+  }
+}
