@@ -1,0 +1,55 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Boodschappencatalogus toevoegen",
+        "description": "Elke catalogus is een JSON-bestand met een eigen sensor, bijvoorbeeld één per winkel. Laat een Shopping List Card in Catalog-modus naar de sensor wijzen.",
+        "data": {
+          "name": "Naam",
+          "source": "Beginnen met"
+        },
+        "data_description": {
+          "name": "Bijvoorbeeld Costco. Trader Joe's maakt sensor.shopping_catalog_trader_joes aan.",
+          "source": "Nieuwe catalogi worden opgeslagen in de map shopping_catalogs van je configuratiemap."
+        }
+      },
+      "existing": {
+        "title": "Een bestaand JSON-bestand gebruiken",
+        "description": "Voer een pad binnen je configuratiemap in. Het bestand behoudt de huidige inhoud en wordt ter plekke bewerkt.",
+        "data": {
+          "path": "Bestandspad"
+        },
+        "data_description": {
+          "path": "Relatief ten opzichte van de configuratiemap, bijvoorbeeld shopping_items.json."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Voer een naam in met letters of cijfers.",
+      "copy_unavailable": "Die catalogus is niet meer beschikbaar.",
+      "file_exists": "{path} bestaat al. Kies 'Existing JSON file' om het te gebruiken.",
+      "invalid_path": "Voer een .json-bestand binnen de configuratiemap in.",
+      "file_not_found": "Het bestand is niet gevonden.",
+      "cannot_read": "Het bestand kon niet worden gelezen.",
+      "invalid_catalog": "Het bestand is geen geldige catalogus: {error}"
+    },
+    "abort": {
+      "already_configured": "Dit catalogusbestand is al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Leren van boodschappenlijsten",
+        "description": "Items die op deze takenlijsten worden afgevinkt, worden als aankoop vastgelegd, zodat de catalogus leert wat je koopt en hoe vaak. De geschiedenis wordt bewaard in de opslag van Home Assistant en niet opgeschoond.",
+        "data": {
+          "todo_lists": "Takenlijsten"
+        },
+        "data_description": {
+          "todo_lists": "Meestal de lijst waaraan de kaarten van deze catalogus items toevoegen. Wordt een lijst van de Boodschappenlijst-integratie voor het eerst gekozen, dan worden de afvinkacties van de afgelopen maand uit de recorder geïmporteerd."
+        }
+      }
+    }
+  }
+}
