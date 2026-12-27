@@ -13,7 +13,7 @@ Product catalogs for [Shopping List Card](https://github.com/eyalgal/ha-shopping
 - No `command_line` sensor or `json_attributes` list to keep in sync. New categories appear immediately.
 - Edit categories, products, and variants from the card's editor (Shopping List Card 3.1.0 or later).
 - Saves are atomic, keep the previous version as `<file>.bak`, and never overwrite changes made elsewhere since you opened the editor.
-- Setup is in English, Dutch, French, German, Spanish, and Swedish, following your Home Assistant language.
+- Setup is in English, Danish, Dutch, French, German, Hebrew, Italian, Polish, Spanish, and Swedish, following your Home Assistant language.
 
 ## Install
 

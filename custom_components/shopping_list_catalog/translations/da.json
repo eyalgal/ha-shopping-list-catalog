@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tilføj et indkøbskatalog",
+        "description": "Hvert katalog er en JSON-fil med sin egen sensor, for eksempel én pr. butik. Lad et Shopping List Card i katalogtilstand bruge sensoren.",
+        "data": {
+          "name": "Navn",
+          "source": "Start fra"
+        },
+        "data_description": {
+          "name": "For eksempel Costco. Trader Joe's opretter sensor.shopping_catalog_trader_joes.",
+          "source": "Nye kataloger gemmes i mappen shopping_catalogs i din konfigurationsmappe."
+        }
+      },
+      "existing": {
+        "title": "Brug en eksisterende JSON-fil",
+        "description": "Angiv en sti i din konfigurationsmappe. Filen beholder sit nuværende indhold og redigeres direkte.",
+        "data": {
+          "path": "Filsti"
+        },
+        "data_description": {
+          "path": "Relativt til konfigurationsmappen, for eksempel shopping_items.json."
+        }
+      },
+      "copy": {
+        "title": "Kopiér et katalog",
+        "description": "Det nye katalog starter med en kopi af produkterne i det katalog, du vælger. Senere ændringer i det ene påvirker ikke det andet.",
+        "data": {
+          "catalog": "Katalog"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Angiv et navn, der indeholder bogstaver eller tal.",
+      "copy_unavailable": "Kataloget er ikke længere tilgængeligt.",
+      "file_exists": "{path} findes allerede. Vælg Eksisterende JSON-fil for at bruge den.",
+      "invalid_path": "Angiv en .json-fil i konfigurationsmappen.",
+      "file_not_found": "Filen blev ikke fundet.",
+      "cannot_read": "Filen kunne ikke læses.",
+      "invalid_catalog": "Filen er ikke et gyldigt katalog: {error}"
+    },
+    "abort": {
+      "already_configured": "Denne katalogfil er allerede konfigureret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lær af indkøbslister",
+        "description": "Varer, der krydses af på disse huskelister, registreres som køb, så kataloget kan lære, hvad du køber og hvor ofte. Historikken gemmes i Home Assistants lager og slettes ikke automatisk.",
+        "data": {
+          "todo_lists": "Huskelister"
+        },
+        "data_description": {
+          "todo_lists": "Normalt den liste, som katalogets kort føjer varer til. Når en liste fra Indkøbsliste vælges første gang, importeres den seneste måneds afkrydsninger fra recorder."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Startprodukter",
+        "empty": "Tomt katalog",
+        "existing": "Eksisterende JSON-fil",
+        "copy": "Kopi af et andet katalog"
+      }
+    }
+  }
+}

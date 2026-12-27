@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dodaj katalog zakupów",
+        "description": "Każdy katalog to plik JSON z własnym sensorem, na przykład jeden na sklep. Wskaż ten sensor w Shopping List Card w trybie Katalog.",
+        "data": {
+          "name": "Nazwa",
+          "source": "Zacznij od"
+        },
+        "data_description": {
+          "name": "Na przykład Costco. Trader Joe's utworzy sensor.shopping_catalog_trader_joes.",
+          "source": "Nowe katalogi są zapisywane w folderze shopping_catalogs w katalogu konfiguracyjnym."
+        }
+      },
+      "existing": {
+        "title": "Użyj istniejącego pliku JSON",
+        "description": "Wpisz ścieżkę w katalogu konfiguracyjnym. Plik zachowa obecną zawartość i będzie edytowany w tym samym miejscu.",
+        "data": {
+          "path": "Ścieżka pliku"
+        },
+        "data_description": {
+          "path": "Względem katalogu konfiguracyjnego, na przykład shopping_items.json."
+        }
+      },
+      "copy": {
+        "title": "Skopiuj katalog",
+        "description": "Nowy katalog zaczyna z kopią produktów z wybranego katalogu. Późniejsze zmiany w jednym z nich nie wpływają na drugi.",
+        "data": {
+          "catalog": "Katalog"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Wpisz nazwę zawierającą litery lub cyfry.",
+      "copy_unavailable": "Ten katalog nie jest już dostępny.",
+      "file_exists": "Plik {path} już istnieje. Aby go użyć, wybierz Istniejący plik JSON.",
+      "invalid_path": "Wpisz plik .json znajdujący się w katalogu konfiguracyjnym.",
+      "file_not_found": "Nie znaleziono pliku.",
+      "cannot_read": "Nie udało się odczytać pliku.",
+      "invalid_catalog": "Plik nie jest prawidłowym katalogiem: {error}"
+    },
+    "abort": {
+      "already_configured": "Ten plik katalogu jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ucz się z list zakupów",
+        "description": "Pozycje odznaczone na tych listach zadań są zapisywane jako zakupy, dzięki czemu katalog może się nauczyć, co i jak często kupujesz. Historia jest przechowywana w pamięci Home Assistanta i nie jest automatycznie usuwana.",
+        "data": {
+          "todo_lists": "Listy zadań"
+        },
+        "data_description": {
+          "todo_lists": "Zwykle lista, do której dodają pozycje karty tego katalogu. Gdy lista z integracji Lista zakupów zostanie wybrana po raz pierwszy, odznaczenia z ostatniego miesiąca zostaną zaimportowane z rejestratora."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Produkty startowe",
+        "empty": "Pusty katalog",
+        "existing": "Istniejący plik JSON",
+        "copy": "Kopia innego katalogu"
+      }
+    }
+  }
+}

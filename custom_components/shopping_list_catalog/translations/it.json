@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aggiungi un catalogo della spesa",
+        "description": "Ogni catalogo è un file JSON con il proprio sensore, ad esempio uno per negozio. Indica il sensore in una Shopping List Card in modalità Catalogo.",
+        "data": {
+          "name": "Nome",
+          "source": "Inizia da"
+        },
+        "data_description": {
+          "name": "Ad esempio Costco. Trader Joe's crea sensor.shopping_catalog_trader_joes.",
+          "source": "I nuovi cataloghi vengono salvati nella cartella shopping_catalogs della tua cartella di configurazione."
+        }
+      },
+      "existing": {
+        "title": "Usa un file JSON esistente",
+        "description": "Inserisci un percorso all'interno della tua cartella di configurazione. Il file mantiene il contenuto attuale e viene modificato direttamente.",
+        "data": {
+          "path": "Percorso del file"
+        },
+        "data_description": {
+          "path": "Relativo alla cartella di configurazione, ad esempio shopping_items.json."
+        }
+      },
+      "copy": {
+        "title": "Copia un catalogo",
+        "description": "Il nuovo catalogo inizia con una copia dei prodotti del catalogo che scegli. Le modifiche successive a uno dei due non influiscono sull'altro.",
+        "data": {
+          "catalog": "Catalogo"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Inserisci un nome che contenga lettere o numeri.",
+      "copy_unavailable": "Quel catalogo non è più disponibile.",
+      "file_exists": "{path} esiste già. Scegli File JSON esistente per usarlo.",
+      "invalid_path": "Inserisci un file .json all'interno della cartella di configurazione.",
+      "file_not_found": "Il file non è stato trovato.",
+      "cannot_read": "Impossibile leggere il file.",
+      "invalid_catalog": "Il file non è un catalogo valido: {error}"
+    },
+    "abort": {
+      "already_configured": "Questo file di catalogo è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Impara dalle liste della spesa",
+        "description": "Gli articoli spuntati in questi elenchi delle attività vengono registrati come acquisti, così il catalogo può imparare cosa compri e con quale frequenza. La cronologia è conservata nell'archivio di Home Assistant e non viene eliminata automaticamente.",
+        "data": {
+          "todo_lists": "Elenchi delle attività"
+        },
+        "data_description": {
+          "todo_lists": "Di solito l'elenco a cui aggiungono articoli le schede di questo catalogo. Quando scegli per la prima volta un elenco di Lista della spesa, le spunte dell'ultimo mese vengono importate dal recorder."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Prodotti iniziali",
+        "empty": "Catalogo vuoto",
+        "existing": "File JSON esistente",
+        "copy": "Copia di un altro catalogo"
+      }
+    }
+  }
+}
