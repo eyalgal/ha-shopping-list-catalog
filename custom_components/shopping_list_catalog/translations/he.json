@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "הוספת קטלוג קניות",
+        "description": "כל קטלוג הוא קובץ JSON עם חיישן משלו, למשל קטלוג לכל חנות. יש לבחור את החיישן בכרטיס Shopping List Card במצב קטלוג.",
+        "data": {
+          "name": "שם",
+          "source": "התחלה מתוך"
+        },
+        "data_description": {
+          "name": "לדוגמה Costco. השם Trader Joe's ייצור את sensor.shopping_catalog_trader_joes.",
+          "source": "קטלוגים חדשים נשמרים בתיקייה shopping_catalogs שבתיקיית ההגדרות."
+        }
+      },
+      "existing": {
+        "title": "שימוש בקובץ JSON קיים",
+        "description": "נא להזין נתיב בתוך תיקיית ההגדרות. הקובץ שומר על התוכן הנוכחי שלו ונערך במקומו.",
+        "data": {
+          "path": "נתיב הקובץ"
+        },
+        "data_description": {
+          "path": "ביחס לתיקיית ההגדרות, לדוגמה shopping_items.json."
+        }
+      },
+      "copy": {
+        "title": "העתקת קטלוג",
+        "description": "הקטלוג החדש מתחיל עם עותק של המוצרים מהקטלוג שנבחר. שינויים מאוחרים יותר באחד מהם לא ישפיעו על השני.",
+        "data": {
+          "catalog": "קטלוג"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "נא להזין שם שמכיל אותיות או מספרים.",
+      "copy_unavailable": "הקטלוג הזה כבר לא זמין.",
+      "file_exists": "הקובץ {path} כבר קיים. כדי להשתמש בו יש לבחור קובץ JSON קיים.",
+      "invalid_path": "נא להזין קובץ .json שנמצא בתוך תיקיית ההגדרות.",
+      "file_not_found": "הקובץ לא נמצא.",
+      "cannot_read": "לא ניתן לקרוא את הקובץ.",
+      "invalid_catalog": "הקובץ אינו קטלוג תקין: {error}"
+    },
+    "abort": {
+      "already_configured": "קובץ הקטלוג הזה כבר מוגדר."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "למידה מרשימות קניות",
+        "description": "פריטים שמסומנים ברשימות המטלות האלה נרשמים כקניות, כדי שהקטלוג ילמד מה נקנה ובאיזו תדירות. ההיסטוריה נשמרת באחסון של Home Assistant ולא נמחקת אוטומטית.",
+        "data": {
+          "todo_lists": "רשימות מטלות"
+        },
+        "data_description": {
+          "todo_lists": "בדרך כלל הרשימה שאליה מוסיפים הכרטיסים של הקטלוג הזה. כשרשימה של רשימת הקניות נבחרת בפעם הראשונה, הסימונים מהחודש האחרון מיובאים מההיסטוריה של Home Assistant."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "מוצרים התחלתיים",
+        "empty": "קטלוג ריק",
+        "existing": "קובץ JSON קיים",
+        "copy": "עותק של קטלוג אחר"
+      }
+    }
+  }
+}

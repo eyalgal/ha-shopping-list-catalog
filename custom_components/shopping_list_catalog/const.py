@@ -30,6 +30,10 @@ STARTER_CATALOGS = {
         "Fruits": [{"title": "Apple", "types": ["Gala", "Granny Smith"]}, {"title": "Banana"}],
         "Dairy and Eggs": [{"title": "Milk"}, {"title": "Milk", "subtitle": "Lactose-free"}, {"title": "Eggs"}],
     },
+    "da": {
+        "Frugt": [{"title": "Æble", "types": ["Gala", "Granny Smith"]}, {"title": "Banan"}],
+        "Mejeri og æg": [{"title": "Mælk"}, {"title": "Mælk", "subtitle": "Laktosefri"}, {"title": "Æg"}],
+    },
     "de": {
         "Obst": [{"title": "Apfel", "types": ["Gala", "Granny Smith"]}, {"title": "Banane"}],
         "Milchprodukte und Eier": [
@@ -50,9 +54,21 @@ STARTER_CATALOGS = {
             {"title": "Œufs"},
         ],
     },
+    "he": {
+        "פירות": [{"title": "תפוח", "types": ["גאלה", "גרני סמית"]}, {"title": "בננה"}],
+        "מוצרי חלב וביצים": [{"title": "חלב"}, {"title": "חלב", "subtitle": "ללא לקטוז"}, {"title": "ביצים"}],
+    },
+    "it": {
+        "Frutta": [{"title": "Mela", "types": ["Gala", "Granny Smith"]}, {"title": "Banana"}],
+        "Latticini e uova": [{"title": "Latte"}, {"title": "Latte", "subtitle": "Senza lattosio"}, {"title": "Uova"}],
+    },
     "nl": {
         "Fruit": [{"title": "Appel", "types": ["Gala", "Granny Smith"]}, {"title": "Banaan"}],
         "Zuivel en eieren": [{"title": "Melk"}, {"title": "Melk", "subtitle": "Lactosevrij"}, {"title": "Eieren"}],
+    },
+    "pl": {
+        "Owoce": [{"title": "Jabłko", "types": ["Gala", "Granny Smith"]}, {"title": "Banan"}],
+        "Nabiał i jajka": [{"title": "Mleko"}, {"title": "Mleko", "subtitle": "Bez laktozy"}, {"title": "Jajka"}],
     },
     "sv": {
         "Frukt": [{"title": "Äpple", "types": ["Gala", "Granny Smith"]}, {"title": "Banan"}],
