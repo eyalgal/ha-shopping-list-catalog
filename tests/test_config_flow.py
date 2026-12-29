@@ -55,6 +55,8 @@ async def test_starter_products_follow_the_home_assistant_language(hass: HomeAss
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert json.loads((config_dir / "shopping_catalogs" / "albert_heijn.json").read_text()) == STARTER_CATALOGS["nl"]
     assert starter_catalog("es-MX") == STARTER_CATALOGS["es"]
+    assert starter_catalog("pt-BR") == STARTER_CATALOGS["pt-br"]
+    assert starter_catalog("zh-Hant") == STARTER_CATALOGS["zh-hant"]
     assert starter_catalog("ja") == STARTER_CATALOGS["en"]
     assert {len(catalog) for catalog in STARTER_CATALOGS.values()} == {2}
 

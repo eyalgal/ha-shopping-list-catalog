@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "添加购物目录",
+        "description": "每个目录都是一个 JSON 文件，并有自己的传感器，例如每家商店一个。请在目录模式的 Shopping List Card 中选择该传感器。",
+        "data": {
+          "name": "名称",
+          "source": "初始内容"
+        },
+        "data_description": {
+          "name": "例如 Costco。Trader Joe's 会创建 sensor.shopping_catalog_trader_joes。",
+          "source": "新目录保存在配置目录下的 shopping_catalogs 文件夹中。"
+        }
+      },
+      "existing": {
+        "title": "使用现有的 JSON 文件",
+        "description": "输入配置目录中的路径。文件会保留现有内容，并直接在原处编辑。",
+        "data": {
+          "path": "文件路径"
+        },
+        "data_description": {
+          "path": "相对于配置目录，例如 shopping_items.json。"
+        }
+      },
+      "copy": {
+        "title": "复制目录",
+        "description": "新目录会以所选目录的商品副本开始。之后对其中一个的更改不会影响另一个。",
+        "data": {
+          "catalog": "目录"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "请输入包含文字或数字的名称。",
+      "copy_unavailable": "该目录已不可用。",
+      "file_exists": "{path} 已存在。要使用它，请选择“现有的 JSON 文件”。",
+      "invalid_path": "请输入配置目录中的 .json 文件。",
+      "file_not_found": "找不到该文件。",
+      "cannot_read": "无法读取该文件。",
+      "invalid_catalog": "该文件不是有效的目录：{error}"
+    },
+    "abort": {
+      "already_configured": "此目录文件已配置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "从购物清单中学习",
+        "description": "在这些待办事项清单中勾选的项目会记录为购买，让目录了解您买什么以及多久买一次。历史记录保存在 Home Assistant 的存储中，不会自动清除。",
+        "data": {
+          "todo_lists": "待办事项清单"
+        },
+        "data_description": {
+          "todo_lists": "通常是此目录的卡片添加项目时使用的清单。首次选择“购物清单”集成的清单时，会从 Home Assistant 的历史记录中导入最近一个月的勾选记录。"
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "入门商品",
+        "empty": "空目录",
+        "existing": "现有的 JSON 文件",
+        "copy": "复制另一个目录"
+      }
+    }
+  }
+}
