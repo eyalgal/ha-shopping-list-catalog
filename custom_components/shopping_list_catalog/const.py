@@ -25,6 +25,7 @@ SCAN_INTERVAL = timedelta(seconds=30)
 MAX_CATALOG_BYTES = 1_000_000
 
 # Product names are stored as written, so a new catalog starts in the language of Home Assistant.
+# Keyed by lowercase language code.
 STARTER_CATALOGS = {
     "en": {
         "Fruits": [{"title": "Apple", "types": ["Gala", "Granny Smith"]}, {"title": "Banana"}],
@@ -70,9 +71,25 @@ STARTER_CATALOGS = {
         "Owoce": [{"title": "Jabłko", "types": ["Gala", "Granny Smith"]}, {"title": "Banan"}],
         "Nabiał i jajka": [{"title": "Mleko"}, {"title": "Mleko", "subtitle": "Bez laktozy"}, {"title": "Jajka"}],
     },
+    "pt": {
+        "Fruta": [{"title": "Maçã", "types": ["Gala", "Granny Smith"]}, {"title": "Banana"}],
+        "Laticínios e ovos": [{"title": "Leite"}, {"title": "Leite", "subtitle": "Sem lactose"}, {"title": "Ovos"}],
+    },
+    "pt-br": {
+        "Frutas": [{"title": "Maçã", "types": ["Gala", "Granny Smith"]}, {"title": "Banana"}],
+        "Laticínios e ovos": [{"title": "Leite"}, {"title": "Leite", "subtitle": "Sem lactose"}, {"title": "Ovos"}],
+    },
     "sv": {
         "Frukt": [{"title": "Äpple", "types": ["Gala", "Granny Smith"]}, {"title": "Banan"}],
         "Mejeri och ägg": [{"title": "Mjölk"}, {"title": "Mjölk", "subtitle": "Laktosfri"}, {"title": "Ägg"}],
+    },
+    "zh-hans": {
+        "水果": [{"title": "苹果", "types": ["嘎啦", "青苹果"]}, {"title": "香蕉"}],
+        "乳制品和鸡蛋": [{"title": "牛奶"}, {"title": "牛奶", "subtitle": "无乳糖"}, {"title": "鸡蛋"}],
+    },
+    "zh-hant": {
+        "水果": [{"title": "蘋果", "types": ["加拉", "青蘋果"]}, {"title": "香蕉"}],
+        "乳製品和雞蛋": [{"title": "牛奶"}, {"title": "牛奶", "subtitle": "無乳糖"}, {"title": "雞蛋"}],
     },
 }
 

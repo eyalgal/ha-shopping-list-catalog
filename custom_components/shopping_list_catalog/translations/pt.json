@@ -1,0 +1,72 @@
+{
+  "title": "Shopping List Catalog",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adicionar um catálogo de compras",
+        "description": "Cada catálogo é um ficheiro JSON com o seu próprio sensor, por exemplo um por loja. Indique o sensor num Shopping List Card no modo Catálogo.",
+        "data": {
+          "name": "Nome",
+          "source": "Começar com"
+        },
+        "data_description": {
+          "name": "Por exemplo, Costco. Trader Joe's cria sensor.shopping_catalog_trader_joes.",
+          "source": "Os novos catálogos são guardados na pasta shopping_catalogs da sua pasta de configuração."
+        }
+      },
+      "existing": {
+        "title": "Usar um ficheiro JSON existente",
+        "description": "Introduza um caminho dentro da sua pasta de configuração. O ficheiro mantém o conteúdo atual e é editado diretamente.",
+        "data": {
+          "path": "Caminho do ficheiro"
+        },
+        "data_description": {
+          "path": "Relativo à pasta de configuração, por exemplo shopping_items.json."
+        }
+      },
+      "copy": {
+        "title": "Copiar um catálogo",
+        "description": "O novo catálogo começa com uma cópia dos produtos do catálogo que escolher. As alterações posteriores a um não afetam o outro.",
+        "data": {
+          "catalog": "Catálogo"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Introduza um nome que contenha letras ou números.",
+      "copy_unavailable": "Esse catálogo já não está disponível.",
+      "file_exists": "{path} já existe. Escolha Ficheiro JSON existente para o usar.",
+      "invalid_path": "Introduza um ficheiro .json dentro da pasta de configuração.",
+      "file_not_found": "O ficheiro não foi encontrado.",
+      "cannot_read": "Não foi possível ler o ficheiro.",
+      "invalid_catalog": "O ficheiro não é um catálogo válido: {error}"
+    },
+    "abort": {
+      "already_configured": "Este ficheiro de catálogo já está configurado."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aprender com as listas de compras",
+        "description": "Os artigos assinalados nestas listas de tarefas são registados como compras, para que o catálogo aprenda o que compra e com que frequência. O histórico é guardado no armazenamento do Home Assistant e não é eliminado automaticamente.",
+        "data": {
+          "todo_lists": "Listas de tarefas"
+        },
+        "data_description": {
+          "todo_lists": "Normalmente, a lista à qual os cartões deste catálogo adicionam artigos. Quando uma lista da integração Lista de compras é escolhida pela primeira vez, os artigos assinalados no último mês são importados do histórico do Home Assistant."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "starter": "Produtos iniciais",
+        "empty": "Catálogo vazio",
+        "existing": "Ficheiro JSON existente",
+        "copy": "Cópia de outro catálogo"
+      }
+    }
+  }
+}
