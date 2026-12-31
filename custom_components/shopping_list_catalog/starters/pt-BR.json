@@ -1,0 +1,102 @@
+{
+  "Frutas": [
+    {"title": "Maçã", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banana"},
+    {"title": "Laranja"},
+    {"title": "Limão"},
+    {"title": "Pera"},
+    {"title": "Uvas"},
+    {"title": "Morangos"},
+    {"title": "Mirtilos"},
+    {"title": "Abacate"}
+  ],
+  "Verduras e legumes": [
+    {"title": "Tomates"},
+    {"title": "Pepino"},
+    {"title": "Cenouras"},
+    {"title": "Cebolas"},
+    {"title": "Alho"},
+    {"title": "Batatas"},
+    {"title": "Pimentões"},
+    {"title": "Alface"},
+    {"title": "Brócolis"},
+    {"title": "Cogumelos"},
+    {"title": "Espinafre"},
+    {"title": "Abobrinha"}
+  ],
+  "Padaria": [
+    {"title": "Pão francês"},
+    {"title": "Pão de forma"},
+    {"title": "Tortilhas"},
+    {"title": "Pão de queijo"}
+  ],
+  "Laticínios e ovos": [
+    {"title": "Leite"},
+    {"title": "Leite", "subtitle": "Sem lactose"},
+    {"title": "Ovos"},
+    {"title": "Manteiga"},
+    {"title": "Queijo"},
+    {"title": "Iogurte"},
+    {"title": "Creme de leite"},
+    {"title": "Requeijão"}
+  ],
+  "Carnes e peixes": [
+    {"title": "Frango", "types": ["Peito", "Coxas"]},
+    {"title": "Carne moída"},
+    {"title": "Linguiça"},
+    {"title": "Presunto"},
+    {"title": "Salmão"}
+  ],
+  "Despensa": [
+    {"title": "Macarrão"},
+    {"title": "Arroz"},
+    {"title": "Farinha de trigo"},
+    {"title": "Açúcar"},
+    {"title": "Sal"},
+    {"title": "Pimenta-do-reino"},
+    {"title": "Azeite"},
+    {"title": "Vinagre"},
+    {"title": "Tomate em lata"},
+    {"title": "Atum em lata"},
+    {"title": "Feijão"},
+    {"title": "Aveia"},
+    {"title": "Mel"},
+    {"title": "Pasta de amendoim"},
+    {"title": "Ketchup"},
+    {"title": "Mostarda"}
+  ],
+  "Congelados": [
+    {"title": "Legumes congelados"},
+    {"title": "Pizza"},
+    {"title": "Batata frita congelada"},
+    {"title": "Sorvete"}
+  ],
+  "Lanches": [
+    {"title": "Batata chips"},
+    {"title": "Chocolate"},
+    {"title": "Biscoitos"},
+    {"title": "Castanhas"}
+  ],
+  "Bebidas": [
+    {"title": "Água"},
+    {"title": "Café"},
+    {"title": "Chá"},
+    {"title": "Suco de laranja"},
+    {"title": "Refrigerante"}
+  ],
+  "Limpeza": [
+    {"title": "Papel higiênico"},
+    {"title": "Papel toalha"},
+    {"title": "Detergente"},
+    {"title": "Sabão em pó"},
+    {"title": "Sacos de lixo"},
+    {"title": "Esponjas"}
+  ],
+  "Higiene pessoal": [
+    {"title": "Creme dental"},
+    {"title": "Xampu"},
+    {"title": "Sabonete"},
+    {"title": "Desodorante"},
+    {"title": "Lenços de papel"}
+  ]
+}

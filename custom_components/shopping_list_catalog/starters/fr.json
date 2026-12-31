@@ -1,0 +1,102 @@
+{
+  "Fruits": [
+    {"title": "Pomme", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banane"},
+    {"title": "Orange"},
+    {"title": "Citron"},
+    {"title": "Poire"},
+    {"title": "Raisin"},
+    {"title": "Fraises"},
+    {"title": "Myrtilles"},
+    {"title": "Avocat"}
+  ],
+  "Légumes": [
+    {"title": "Tomates"},
+    {"title": "Concombre"},
+    {"title": "Carottes"},
+    {"title": "Oignons"},
+    {"title": "Ail"},
+    {"title": "Pommes de terre"},
+    {"title": "Poivrons"},
+    {"title": "Salade"},
+    {"title": "Brocoli"},
+    {"title": "Champignons"},
+    {"title": "Épinards"},
+    {"title": "Courgettes"}
+  ],
+  "Boulangerie": [
+    {"title": "Pain"},
+    {"title": "Baguette"},
+    {"title": "Pain de mie"},
+    {"title": "Croissants"}
+  ],
+  "Produits laitiers et œufs": [
+    {"title": "Lait"},
+    {"title": "Lait", "subtitle": "Sans lactose"},
+    {"title": "Œufs"},
+    {"title": "Beurre"},
+    {"title": "Fromage"},
+    {"title": "Yaourt"},
+    {"title": "Crème fraîche"},
+    {"title": "Fromage à tartiner"}
+  ],
+  "Viandes et poissons": [
+    {"title": "Poulet", "types": ["Blanc", "Cuisses"]},
+    {"title": "Bœuf haché"},
+    {"title": "Saucisses"},
+    {"title": "Jambon"},
+    {"title": "Saumon"}
+  ],
+  "Épicerie": [
+    {"title": "Pâtes"},
+    {"title": "Riz"},
+    {"title": "Farine"},
+    {"title": "Sucre"},
+    {"title": "Sel"},
+    {"title": "Poivre"},
+    {"title": "Huile d'olive"},
+    {"title": "Vinaigre"},
+    {"title": "Tomates en conserve"},
+    {"title": "Thon en boîte"},
+    {"title": "Haricots"},
+    {"title": "Flocons d'avoine"},
+    {"title": "Miel"},
+    {"title": "Beurre de cacahuète"},
+    {"title": "Ketchup"},
+    {"title": "Moutarde"}
+  ],
+  "Surgelés": [
+    {"title": "Légumes surgelés"},
+    {"title": "Pizza"},
+    {"title": "Frites"},
+    {"title": "Glace"}
+  ],
+  "Snacks": [
+    {"title": "Chips"},
+    {"title": "Chocolat"},
+    {"title": "Biscuits"},
+    {"title": "Noix"}
+  ],
+  "Boissons": [
+    {"title": "Eau"},
+    {"title": "Café"},
+    {"title": "Thé"},
+    {"title": "Jus d'orange"},
+    {"title": "Soda"}
+  ],
+  "Maison": [
+    {"title": "Papier toilette"},
+    {"title": "Essuie-tout"},
+    {"title": "Liquide vaisselle"},
+    {"title": "Lessive"},
+    {"title": "Sacs poubelle"},
+    {"title": "Éponges"}
+  ],
+  "Hygiène": [
+    {"title": "Dentifrice"},
+    {"title": "Shampoing"},
+    {"title": "Savon"},
+    {"title": "Déodorant"},
+    {"title": "Mouchoirs"}
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "Frukt": [
+    {"title": "Äpple", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banan"},
+    {"title": "Apelsin"},
+    {"title": "Citron"},
+    {"title": "Päron"},
+    {"title": "Vindruvor"},
+    {"title": "Jordgubbar"},
+    {"title": "Blåbär"},
+    {"title": "Avokado"}
+  ],
+  "Grönsaker": [
+    {"title": "Tomater"},
+    {"title": "Gurka"},
+    {"title": "Morötter"},
+    {"title": "Gul lök"},
+    {"title": "Vitlök"},
+    {"title": "Potatis"},
+    {"title": "Paprika"},
+    {"title": "Sallad"},
+    {"title": "Broccoli"},
+    {"title": "Champinjoner"},
+    {"title": "Spenat"},
+    {"title": "Zucchini"}
+  ],
+  "Bröd": [
+    {"title": "Limpa"},
+    {"title": "Knäckebröd"},
+    {"title": "Tortillabröd"},
+    {"title": "Frallor"}
+  ],
+  "Mejeri och ägg": [
+    {"title": "Mjölk"},
+    {"title": "Mjölk", "subtitle": "Laktosfri"},
+    {"title": "Ägg"},
+    {"title": "Smör"},
+    {"title": "Ost"},
+    {"title": "Yoghurt"},
+    {"title": "Grädde"},
+    {"title": "Färskost"}
+  ],
+  "Kött och fisk": [
+    {"title": "Kyckling", "types": ["Bröst", "Lår"]},
+    {"title": "Köttfärs"},
+    {"title": "Korv"},
+    {"title": "Skinka"},
+    {"title": "Lax"}
+  ],
+  "Skafferi": [
+    {"title": "Pasta"},
+    {"title": "Ris"},
+    {"title": "Vetemjöl"},
+    {"title": "Socker"},
+    {"title": "Salt"},
+    {"title": "Svartpeppar"},
+    {"title": "Olivolja"},
+    {"title": "Vinäger"},
+    {"title": "Krossade tomater"},
+    {"title": "Tonfisk på burk"},
+    {"title": "Bönor"},
+    {"title": "Havregryn"},
+    {"title": "Honung"},
+    {"title": "Jordnötssmör"},
+    {"title": "Ketchup"},
+    {"title": "Senap"}
+  ],
+  "Frys": [
+    {"title": "Frysta grönsaker"},
+    {"title": "Pizza"},
+    {"title": "Pommes frites"},
+    {"title": "Glass"}
+  ],
+  "Snacks": [
+    {"title": "Chips"},
+    {"title": "Choklad"},
+    {"title": "Kakor"},
+    {"title": "Nötter"}
+  ],
+  "Dryck": [
+    {"title": "Vatten"},
+    {"title": "Kaffe"},
+    {"title": "Te"},
+    {"title": "Apelsinjuice"},
+    {"title": "Läsk"}
+  ],
+  "Hushåll": [
+    {"title": "Toalettpapper"},
+    {"title": "Hushållspapper"},
+    {"title": "Diskmedel"},
+    {"title": "Tvättmedel"},
+    {"title": "Soppåsar"},
+    {"title": "Disksvampar"}
+  ],
+  "Hygien": [
+    {"title": "Tandkräm"},
+    {"title": "Schampo"},
+    {"title": "Tvål"},
+    {"title": "Deodorant"},
+    {"title": "Näsdukar"}
+  ]
+}

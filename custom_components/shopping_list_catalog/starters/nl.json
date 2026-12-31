@@ -1,0 +1,102 @@
+{
+  "Fruit": [
+    {"title": "Appel", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banaan"},
+    {"title": "Sinaasappel"},
+    {"title": "Citroen"},
+    {"title": "Peer"},
+    {"title": "Druiven"},
+    {"title": "Aardbeien"},
+    {"title": "Blauwe bessen"},
+    {"title": "Avocado"}
+  ],
+  "Groente": [
+    {"title": "Tomaten"},
+    {"title": "Komkommer"},
+    {"title": "Wortels"},
+    {"title": "Uien"},
+    {"title": "Knoflook"},
+    {"title": "Aardappelen"},
+    {"title": "Paprika"},
+    {"title": "Sla"},
+    {"title": "Broccoli"},
+    {"title": "Champignons"},
+    {"title": "Spinazie"},
+    {"title": "Courgette"}
+  ],
+  "Bakkerij": [
+    {"title": "Brood"},
+    {"title": "Broodjes"},
+    {"title": "Wraps"},
+    {"title": "Croissants"}
+  ],
+  "Zuivel en eieren": [
+    {"title": "Melk"},
+    {"title": "Melk", "subtitle": "Lactosevrij"},
+    {"title": "Eieren"},
+    {"title": "Boter"},
+    {"title": "Kaas"},
+    {"title": "Yoghurt"},
+    {"title": "Slagroom"},
+    {"title": "Roomkaas"}
+  ],
+  "Vlees en vis": [
+    {"title": "Kip", "types": ["Filet", "Dijen"]},
+    {"title": "Rundergehakt"},
+    {"title": "Worstjes"},
+    {"title": "Ham"},
+    {"title": "Zalm"}
+  ],
+  "Voorraadkast": [
+    {"title": "Pasta"},
+    {"title": "Rijst"},
+    {"title": "Bloem"},
+    {"title": "Suiker"},
+    {"title": "Zout"},
+    {"title": "Zwarte peper"},
+    {"title": "Olijfolie"},
+    {"title": "Azijn"},
+    {"title": "Tomaten in blik"},
+    {"title": "Tonijn in blik"},
+    {"title": "Bonen"},
+    {"title": "Havermout"},
+    {"title": "Honing"},
+    {"title": "Pindakaas"},
+    {"title": "Ketchup"},
+    {"title": "Mosterd"}
+  ],
+  "Diepvries": [
+    {"title": "Diepvriesgroente"},
+    {"title": "Pizza"},
+    {"title": "Friet"},
+    {"title": "IJs"}
+  ],
+  "Snacks": [
+    {"title": "Chips"},
+    {"title": "Chocolade"},
+    {"title": "Koekjes"},
+    {"title": "Noten"}
+  ],
+  "Dranken": [
+    {"title": "Water"},
+    {"title": "Koffie"},
+    {"title": "Thee"},
+    {"title": "Sinaasappelsap"},
+    {"title": "Frisdrank"}
+  ],
+  "Huishouden": [
+    {"title": "Toiletpapier"},
+    {"title": "Keukenrol"},
+    {"title": "Afwasmiddel"},
+    {"title": "Wasmiddel"},
+    {"title": "Vuilniszakken"},
+    {"title": "Sponsjes"}
+  ],
+  "Verzorging": [
+    {"title": "Tandpasta"},
+    {"title": "Shampoo"},
+    {"title": "Zeep"},
+    {"title": "Deodorant"},
+    {"title": "Zakdoekjes"}
+  ]
+}

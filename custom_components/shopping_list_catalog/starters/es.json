@@ -1,0 +1,102 @@
+{
+  "Frutas": [
+    {"title": "Manzana", "types": ["Gala", "Granny Smith"]},
+    {"title": "Plátano"},
+    {"title": "Naranja"},
+    {"title": "Limón"},
+    {"title": "Pera"},
+    {"title": "Uvas"},
+    {"title": "Fresas"},
+    {"title": "Arándanos"},
+    {"title": "Aguacate"}
+  ],
+  "Verduras": [
+    {"title": "Tomates"},
+    {"title": "Pepino"},
+    {"title": "Zanahorias"},
+    {"title": "Cebollas"},
+    {"title": "Ajo"},
+    {"title": "Patatas"},
+    {"title": "Pimientos"},
+    {"title": "Lechuga"},
+    {"title": "Brócoli"},
+    {"title": "Champiñones"},
+    {"title": "Espinacas"},
+    {"title": "Calabacín"}
+  ],
+  "Panadería": [
+    {"title": "Pan"},
+    {"title": "Pan de molde"},
+    {"title": "Tortillas de trigo"},
+    {"title": "Cruasanes"}
+  ],
+  "Lácteos y huevos": [
+    {"title": "Leche"},
+    {"title": "Leche", "subtitle": "Sin lactosa"},
+    {"title": "Huevos"},
+    {"title": "Mantequilla"},
+    {"title": "Queso"},
+    {"title": "Yogur"},
+    {"title": "Nata"},
+    {"title": "Queso crema"}
+  ],
+  "Carne y pescado": [
+    {"title": "Pollo", "types": ["Pechuga", "Muslos"]},
+    {"title": "Carne picada"},
+    {"title": "Salchichas"},
+    {"title": "Jamón"},
+    {"title": "Salmón"}
+  ],
+  "Despensa": [
+    {"title": "Pasta"},
+    {"title": "Arroz"},
+    {"title": "Harina"},
+    {"title": "Azúcar"},
+    {"title": "Sal"},
+    {"title": "Pimienta negra"},
+    {"title": "Aceite de oliva"},
+    {"title": "Vinagre"},
+    {"title": "Tomate en conserva"},
+    {"title": "Atún en lata"},
+    {"title": "Alubias"},
+    {"title": "Avena"},
+    {"title": "Miel"},
+    {"title": "Crema de cacahuete"},
+    {"title": "Kétchup"},
+    {"title": "Mostaza"}
+  ],
+  "Congelados": [
+    {"title": "Verduras congeladas"},
+    {"title": "Pizza"},
+    {"title": "Patatas fritas congeladas"},
+    {"title": "Helado"}
+  ],
+  "Aperitivos": [
+    {"title": "Patatas de bolsa"},
+    {"title": "Chocolate"},
+    {"title": "Galletas"},
+    {"title": "Frutos secos"}
+  ],
+  "Bebidas": [
+    {"title": "Agua"},
+    {"title": "Café"},
+    {"title": "Té"},
+    {"title": "Zumo de naranja"},
+    {"title": "Refrescos"}
+  ],
+  "Hogar": [
+    {"title": "Papel higiénico"},
+    {"title": "Papel de cocina"},
+    {"title": "Lavavajillas"},
+    {"title": "Detergente"},
+    {"title": "Bolsas de basura"},
+    {"title": "Estropajos"}
+  ],
+  "Higiene personal": [
+    {"title": "Pasta de dientes"},
+    {"title": "Champú"},
+    {"title": "Jabón"},
+    {"title": "Desodorante"},
+    {"title": "Pañuelos"}
+  ]
+}

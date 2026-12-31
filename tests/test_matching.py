@@ -54,10 +54,53 @@ def bought(name: str, days_ago: int, quantity: int = 1) -> dict:
         ("Vitamin B12", ("Vitamin B12", 1)),
         ("2", ("2", 1)),
         ("Milk 2 percent", ("Milk 2 percent", 1)),
+        ("Milk (2%)", ("Milk (2%)", 1)),
+        ("Milch 2 Flaschen", ("Milch", 2)),
+        ("Leche (2 botellas)", ("Leche", 2)),
+        ("Pomidory 3 szt.", ("Pomidory", 3)),
+        ("חלב 2 בקבוקים", ("חלב", 2)),
+        ("牛奶（2瓶）", ("牛奶", 2)),
+        ("牛奶2瓶", ("牛奶", 2)),
+        ("2瓶牛奶", ("牛奶", 2)),
+        ("2 kg tomatoes", ("tomatoes", 2)),
+        ("2x bread", ("bread", 2)),
+        ("2 botellas de leche", ("leche", 2)),
+        ("2 douzaines d’œufs", ("œufs", 2)),
+        ("2 ק״ג עגבניות", ("עגבניות", 2)),
+        ("1 can of tomatoes", ("tomatoes", 1)),
+        # Without a product to go by, these are names that happen to start with a number or a unit.
+        ("7 up", ("7 up", 1)),
+        ("2 Milk", ("2 Milk", 1)),
+        ("1 can opener", ("1 can opener", 1)),
+        ("1 bolsa de basura", ("1 bolsa de basura", 1)),
+        ("2% milk", ("2% milk", 1)),
+        ("2 kg", ("2 kg", 1)),
     ],
 )
 def test_split_quantity(summary, expected) -> None:
     assert split_quantity(summary) == expected
+
+
+@pytest.mark.parametrize(
+    ("summary", "expected"),
+    [
+        ("2 Milk", ("Milk", 2)),
+        ("12 eggs", ("eggs", 12)),
+        ("2 can tomatoes", ("tomatoes", 2)),
+        ("2 can openers", ("can openers", 2)),
+        ("5 spice", ("5 spice", 1)),
+        ("Omega 3", ("Omega 3", 1)),
+        ("7 up", ("7 up", 1)),
+    ],
+)
+def test_split_quantity_uses_the_catalog_when_the_amount_is_ambiguous(summary, expected) -> None:
+    known = {match_key(name) for name in ["Milk", "Eggs", "Tomatoes", "Can opener", "5 spice", "Omega 3"]}
+    assert split_quantity(summary, known) == expected
+
+
+def test_match_key_treats_curly_and_straight_quotes_the_same() -> None:
+    assert match_key("goat’s cheese") == match_key("goat's cheese")
+    assert match_key("צ׳יפס") == match_key("צ'יפס")
 
 
 def test_match_key_ignores_loose_accents_but_keeps_letters_of_their_own() -> None:
@@ -83,6 +126,7 @@ def test_purchases_are_matched_to_catalog_names() -> None:
     purchases = [
         bought("Pears", 1),
         bought("Milk 2", 1),
+        bought("2 pears", 1),
         bought("grapes - green", 1),
         bought("Grapes", 1),
         bought("Chicken - Breast 3", 1),
@@ -93,6 +137,7 @@ def test_purchases_are_matched_to_catalog_names() -> None:
     assert [(item["name"], item["quantity"]) for item in result] == [
         ("Pear", 1),
         ("Milk", 2),
+        ("Pear", 2),
         ("Grapes - Green", 1),
         ("Grapes", 1),
         ("Chicken - Breast", 3),

@@ -20,7 +20,7 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN
-from .matching import canonical_purchases, catalog_index, find_candidates, fold_accents, split_quantity
+from .matching import canonical_purchases, catalog_index, find_candidates, fold_spelling, split_quantity
 from .predict import suggest
 from .walk import learn_walk_order
 
@@ -40,7 +40,7 @@ type Snapshot = dict[str, list[str]]
 
 
 def parse_summary(summary: str) -> tuple[str, int]:
-    """Split "Milk (2)", "Milk (2 bottles)", or "Milk 2" into its name and quantity."""
+    """Split "Milk (2)", "Milk 2 bottles", or "2 bottles of milk" into its name and quantity."""
     return split_quantity(summary)
 
 
@@ -127,7 +127,7 @@ class PurchaseHistory:
         self._snapshots = data.get("snapshots", {})
         self._backfilled = data.get("backfilled", [])
         # Keys saved before accents were ignored are folded, so those products stay dismissed.
-        self.dismissed = list(dict.fromkeys(fold_accents(key) for key in data.get("dismissed", [])))
+        self.dismissed = list(dict.fromkeys(fold_spelling(key) for key in data.get("dismissed", [])))
         self._recompute()
 
     async def async_backfill(self) -> None:
@@ -270,7 +270,7 @@ class PurchaseHistory:
     @callback
     def async_dismiss(self, key: str) -> None:
         """Stop offering a product for the catalog."""
-        key = fold_accents(key)
+        key = fold_spelling(key)
         if key not in self.dismissed:
             self.dismissed.append(key)
             self._save()
@@ -279,7 +279,7 @@ class PurchaseHistory:
     @callback
     def async_restore(self, key: str) -> None:
         """Offer a dismissed product for the catalog again."""
-        key = fold_accents(key)
+        key = fold_spelling(key)
         if key in self.dismissed:
             self.dismissed.remove(key)
             self._save()

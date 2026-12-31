@@ -1,0 +1,102 @@
+{
+  "Owoce": [
+    {"title": "Jabłka", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banany"},
+    {"title": "Pomarańcze"},
+    {"title": "Cytryny"},
+    {"title": "Gruszki"},
+    {"title": "Winogrona"},
+    {"title": "Truskawki"},
+    {"title": "Borówki"},
+    {"title": "Awokado"}
+  ],
+  "Warzywa": [
+    {"title": "Pomidory"},
+    {"title": "Ogórki"},
+    {"title": "Marchew"},
+    {"title": "Cebula"},
+    {"title": "Czosnek"},
+    {"title": "Ziemniaki"},
+    {"title": "Papryka"},
+    {"title": "Sałata"},
+    {"title": "Brokuły"},
+    {"title": "Pieczarki"},
+    {"title": "Szpinak"},
+    {"title": "Cukinia"}
+  ],
+  "Pieczywo": [
+    {"title": "Chleb"},
+    {"title": "Bułki"},
+    {"title": "Tortille"},
+    {"title": "Rogaliki"}
+  ],
+  "Nabiał i jajka": [
+    {"title": "Mleko"},
+    {"title": "Mleko", "subtitle": "Bez laktozy"},
+    {"title": "Jajka"},
+    {"title": "Masło"},
+    {"title": "Ser żółty"},
+    {"title": "Jogurt"},
+    {"title": "Śmietana"},
+    {"title": "Twaróg"}
+  ],
+  "Mięso i ryby": [
+    {"title": "Kurczak", "types": ["Pierś", "Udka"]},
+    {"title": "Mięso mielone"},
+    {"title": "Kiełbasa"},
+    {"title": "Szynka"},
+    {"title": "Łosoś"}
+  ],
+  "Spiżarnia": [
+    {"title": "Makaron"},
+    {"title": "Ryż"},
+    {"title": "Mąka"},
+    {"title": "Cukier"},
+    {"title": "Sól"},
+    {"title": "Pieprz"},
+    {"title": "Oliwa z oliwek"},
+    {"title": "Ocet"},
+    {"title": "Pomidory w puszce"},
+    {"title": "Tuńczyk w puszce"},
+    {"title": "Fasola"},
+    {"title": "Płatki owsiane"},
+    {"title": "Miód"},
+    {"title": "Masło orzechowe"},
+    {"title": "Ketchup"},
+    {"title": "Musztarda"}
+  ],
+  "Mrożonki": [
+    {"title": "Mrożone warzywa"},
+    {"title": "Pizza"},
+    {"title": "Frytki"},
+    {"title": "Lody"}
+  ],
+  "Przekąski": [
+    {"title": "Chipsy"},
+    {"title": "Czekolada"},
+    {"title": "Ciastka"},
+    {"title": "Orzechy"}
+  ],
+  "Napoje": [
+    {"title": "Woda"},
+    {"title": "Kawa"},
+    {"title": "Herbata"},
+    {"title": "Sok pomarańczowy"},
+    {"title": "Napoje gazowane"}
+  ],
+  "Dom": [
+    {"title": "Papier toaletowy"},
+    {"title": "Ręczniki papierowe"},
+    {"title": "Płyn do naczyń"},
+    {"title": "Proszek do prania"},
+    {"title": "Worki na śmieci"},
+    {"title": "Gąbki"}
+  ],
+  "Higiena": [
+    {"title": "Pasta do zębów"},
+    {"title": "Szampon"},
+    {"title": "Mydło"},
+    {"title": "Dezodorant"},
+    {"title": "Chusteczki"}
+  ]
+}

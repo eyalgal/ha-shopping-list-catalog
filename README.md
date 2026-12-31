@@ -32,7 +32,7 @@ Go to **Settings > Devices & Services > Add Integration > Shopping List Catalog*
 
 | Start from | Result |
 |---|---|
-| Starter products | A small example catalog in `shopping_catalogs/<name>.json`, with product names in your Home Assistant language |
+| Starter products | About 80 common products in 11 categories, in your Home Assistant language, saved in `shopping_catalogs/<name>.json` for you to edit |
 | Empty catalog | An empty catalog in `shopping_catalogs/<name>.json` |
 | Existing JSON file | Uses a file you already have, such as `shopping_items.json`, and edits it in place |
 | Copy of another catalog | Starts with the products of a catalog you already added, chosen in the next step |
@@ -69,7 +69,8 @@ From the history, each catalog suggests what you probably need now. An item is s
 - The catalog sensor's `suggestions` attribute maps each suggested item to `last` (date), `since` (days ago), `every` (usual days between purchases), and `quantity` (usual amount), most overdue first. The Shopping List Card's **Suggested** filter (3.2.0 or later) reads it.
 - A second sensor, for example `sensor.shopping_catalog_supermarket_suggested`, counts the suggestions and lists them in its `items` attribute, which is handy for notifications.
 - Suggestions update whenever a purchase is logged, when the catalog changes, and hourly.
-- Purchases are matched to catalog products ignoring case, simple plurals, and acute, grave, and circumflex accents, and amounts typed after the name count as quantities, so `Pears`, `Pear (2)`, and `Pear 2` are all the catalog's Pear, and `creme fraiche` is its `Crème fraîche`. Letters such as å, ö, ü, and ñ still tell names apart.
+- Purchases are matched to catalog products ignoring case, simple plurals, acute, grave, and circumflex accents, and curly or straight quotes, so `Pears` is the catalog's Pear and `creme fraiche` is its `Crème fraîche`. Letters such as å, ö, ü, and ñ still tell names apart.
+- Amounts count as quantities, before or after the name and with a unit in any of the languages above: `Pear 2`, `Pear (2)`, `2 pears`, `2 kg tomatoes`, `Milch 2 Flaschen`, and `2 botellas de leche`. A number that is part of a name, as in `7 up`, is left alone.
 
 ### Products Missing From the Catalog
 

@@ -1,0 +1,102 @@
+{
+  "Frugt": [
+    {"title": "Æble", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banan"},
+    {"title": "Appelsin"},
+    {"title": "Citron"},
+    {"title": "Pære"},
+    {"title": "Vindruer"},
+    {"title": "Jordbær"},
+    {"title": "Blåbær"},
+    {"title": "Avocado"}
+  ],
+  "Grøntsager": [
+    {"title": "Tomater"},
+    {"title": "Agurk"},
+    {"title": "Gulerødder"},
+    {"title": "Løg"},
+    {"title": "Hvidløg"},
+    {"title": "Kartofler"},
+    {"title": "Peberfrugt"},
+    {"title": "Salat"},
+    {"title": "Broccoli"},
+    {"title": "Champignoner"},
+    {"title": "Spinat"},
+    {"title": "Squash"}
+  ],
+  "Brød": [
+    {"title": "Rugbrød"},
+    {"title": "Franskbrød"},
+    {"title": "Boller"},
+    {"title": "Tortillas"}
+  ],
+  "Mejeri og æg": [
+    {"title": "Mælk"},
+    {"title": "Mælk", "subtitle": "Laktosefri"},
+    {"title": "Æg"},
+    {"title": "Smør"},
+    {"title": "Ost"},
+    {"title": "Yoghurt"},
+    {"title": "Fløde"},
+    {"title": "Flødeost"}
+  ],
+  "Kød og fisk": [
+    {"title": "Kylling", "types": ["Bryst", "Lår"]},
+    {"title": "Hakket oksekød"},
+    {"title": "Pølser"},
+    {"title": "Skinke"},
+    {"title": "Laks"}
+  ],
+  "Kolonial": [
+    {"title": "Pasta"},
+    {"title": "Ris"},
+    {"title": "Hvedemel"},
+    {"title": "Sukker"},
+    {"title": "Salt"},
+    {"title": "Sort peber"},
+    {"title": "Olivenolie"},
+    {"title": "Eddike"},
+    {"title": "Dåsetomater"},
+    {"title": "Tun på dåse"},
+    {"title": "Bønner"},
+    {"title": "Havregryn"},
+    {"title": "Honning"},
+    {"title": "Peanutbutter"},
+    {"title": "Ketchup"},
+    {"title": "Sennep"}
+  ],
+  "Frost": [
+    {"title": "Frosne grøntsager"},
+    {"title": "Pizza"},
+    {"title": "Pommes frites"},
+    {"title": "Is"}
+  ],
+  "Snacks": [
+    {"title": "Chips"},
+    {"title": "Chokolade"},
+    {"title": "Småkager"},
+    {"title": "Nødder"}
+  ],
+  "Drikkevarer": [
+    {"title": "Vand"},
+    {"title": "Kaffe"},
+    {"title": "Te"},
+    {"title": "Appelsinjuice"},
+    {"title": "Sodavand"}
+  ],
+  "Husholdning": [
+    {"title": "Toiletpapir"},
+    {"title": "Køkkenrulle"},
+    {"title": "Opvaskemiddel"},
+    {"title": "Vaskemiddel"},
+    {"title": "Affaldsposer"},
+    {"title": "Svampe"}
+  ],
+  "Personlig pleje": [
+    {"title": "Tandpasta"},
+    {"title": "Shampoo"},
+    {"title": "Sæbe"},
+    {"title": "Deodorant"},
+    {"title": "Lommetørklæder"}
+  ]
+}

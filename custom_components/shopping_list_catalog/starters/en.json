@@ -1,0 +1,102 @@
+{
+  "Fruits": [
+    {"title": "Apple", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banana"},
+    {"title": "Orange"},
+    {"title": "Lemon"},
+    {"title": "Pear"},
+    {"title": "Grapes"},
+    {"title": "Strawberries"},
+    {"title": "Blueberries"},
+    {"title": "Avocado"}
+  ],
+  "Vegetables": [
+    {"title": "Tomatoes"},
+    {"title": "Cucumber"},
+    {"title": "Carrots"},
+    {"title": "Onions"},
+    {"title": "Garlic"},
+    {"title": "Potatoes"},
+    {"title": "Bell peppers"},
+    {"title": "Lettuce"},
+    {"title": "Broccoli"},
+    {"title": "Mushrooms"},
+    {"title": "Spinach"},
+    {"title": "Zucchini"}
+  ],
+  "Bakery": [
+    {"title": "Bread"},
+    {"title": "Rolls"},
+    {"title": "Tortillas"},
+    {"title": "Croissants"}
+  ],
+  "Dairy and Eggs": [
+    {"title": "Milk"},
+    {"title": "Milk", "subtitle": "Lactose-free"},
+    {"title": "Eggs"},
+    {"title": "Butter"},
+    {"title": "Cheese"},
+    {"title": "Yogurt"},
+    {"title": "Cream"},
+    {"title": "Cream cheese"}
+  ],
+  "Meat and Fish": [
+    {"title": "Chicken", "types": ["Breast", "Thighs"]},
+    {"title": "Ground beef"},
+    {"title": "Sausages"},
+    {"title": "Ham"},
+    {"title": "Salmon"}
+  ],
+  "Pantry": [
+    {"title": "Pasta"},
+    {"title": "Rice"},
+    {"title": "Flour"},
+    {"title": "Sugar"},
+    {"title": "Salt"},
+    {"title": "Black pepper"},
+    {"title": "Olive oil"},
+    {"title": "Vinegar"},
+    {"title": "Canned tomatoes"},
+    {"title": "Canned tuna"},
+    {"title": "Beans"},
+    {"title": "Oatmeal"},
+    {"title": "Honey"},
+    {"title": "Peanut butter"},
+    {"title": "Ketchup"},
+    {"title": "Mustard"}
+  ],
+  "Frozen": [
+    {"title": "Frozen vegetables"},
+    {"title": "Pizza"},
+    {"title": "French fries"},
+    {"title": "Ice cream"}
+  ],
+  "Snacks": [
+    {"title": "Chips"},
+    {"title": "Chocolate"},
+    {"title": "Cookies"},
+    {"title": "Nuts"}
+  ],
+  "Drinks": [
+    {"title": "Water"},
+    {"title": "Coffee"},
+    {"title": "Tea"},
+    {"title": "Orange juice"},
+    {"title": "Soda"}
+  ],
+  "Household": [
+    {"title": "Toilet paper"},
+    {"title": "Paper towels"},
+    {"title": "Dish soap"},
+    {"title": "Laundry detergent"},
+    {"title": "Trash bags"},
+    {"title": "Sponges"}
+  ],
+  "Personal Care": [
+    {"title": "Toothpaste"},
+    {"title": "Shampoo"},
+    {"title": "Soap"},
+    {"title": "Deodorant"},
+    {"title": "Tissues"}
+  ]
+}
