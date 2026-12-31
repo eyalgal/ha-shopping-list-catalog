@@ -1,0 +1,102 @@
+{
+  "Frutta": [
+    {"title": "Mela", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banana"},
+    {"title": "Arancia"},
+    {"title": "Limone"},
+    {"title": "Pera"},
+    {"title": "Uva"},
+    {"title": "Fragole"},
+    {"title": "Mirtilli"},
+    {"title": "Avocado"}
+  ],
+  "Verdura": [
+    {"title": "Pomodori"},
+    {"title": "Cetriolo"},
+    {"title": "Carote"},
+    {"title": "Cipolle"},
+    {"title": "Aglio"},
+    {"title": "Patate"},
+    {"title": "Peperoni"},
+    {"title": "Lattuga"},
+    {"title": "Broccoli"},
+    {"title": "Funghi"},
+    {"title": "Spinaci"},
+    {"title": "Zucchine"}
+  ],
+  "Panetteria": [
+    {"title": "Pane"},
+    {"title": "Panini"},
+    {"title": "Piadine"},
+    {"title": "Cornetti"}
+  ],
+  "Latticini e uova": [
+    {"title": "Latte"},
+    {"title": "Latte", "subtitle": "Senza lattosio"},
+    {"title": "Uova"},
+    {"title": "Burro"},
+    {"title": "Formaggio"},
+    {"title": "Yogurt"},
+    {"title": "Panna"},
+    {"title": "Mozzarella"}
+  ],
+  "Carne e pesce": [
+    {"title": "Pollo", "types": ["Petto", "Cosce"]},
+    {"title": "Carne macinata"},
+    {"title": "Salsicce"},
+    {"title": "Prosciutto"},
+    {"title": "Salmone"}
+  ],
+  "Dispensa": [
+    {"title": "Pasta"},
+    {"title": "Riso"},
+    {"title": "Farina"},
+    {"title": "Zucchero"},
+    {"title": "Sale"},
+    {"title": "Pepe nero"},
+    {"title": "Olio d'oliva"},
+    {"title": "Aceto"},
+    {"title": "Pomodori pelati"},
+    {"title": "Tonno in scatola"},
+    {"title": "Fagioli"},
+    {"title": "Fiocchi d'avena"},
+    {"title": "Miele"},
+    {"title": "Burro di arachidi"},
+    {"title": "Ketchup"},
+    {"title": "Senape"}
+  ],
+  "Surgelati": [
+    {"title": "Verdure surgelate"},
+    {"title": "Pizza"},
+    {"title": "Patatine fritte surgelate"},
+    {"title": "Gelato"}
+  ],
+  "Snack": [
+    {"title": "Patatine"},
+    {"title": "Cioccolato"},
+    {"title": "Biscotti"},
+    {"title": "Frutta secca"}
+  ],
+  "Bevande": [
+    {"title": "Acqua"},
+    {"title": "Caffè"},
+    {"title": "Tè"},
+    {"title": "Succo d'arancia"},
+    {"title": "Bibite"}
+  ],
+  "Casa": [
+    {"title": "Carta igienica"},
+    {"title": "Carta da cucina"},
+    {"title": "Detersivo per i piatti"},
+    {"title": "Detersivo per il bucato"},
+    {"title": "Sacchetti della spazzatura"},
+    {"title": "Spugne"}
+  ],
+  "Igiene personale": [
+    {"title": "Dentifricio"},
+    {"title": "Shampoo"},
+    {"title": "Sapone"},
+    {"title": "Deodorante"},
+    {"title": "Fazzoletti"}
+  ]
+}

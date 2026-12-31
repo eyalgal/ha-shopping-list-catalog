@@ -23,6 +23,7 @@ from .catalog import (
     CatalogPathError,
     encode_catalog,
     read_catalog_file,
+    read_starter_catalog,
     relative_catalog_path,
     resolve_catalog_path,
     write_catalog_file,
@@ -38,7 +39,6 @@ from .const import (
     SOURCE_EMPTY,
     SOURCE_EXISTING,
     SOURCE_STARTER,
-    starter_catalog,
 )
 from .sensor import catalog_object_id
 
@@ -81,7 +81,9 @@ class CatalogConfigFlow(ConfigFlow, domain=DOMAIN):
             elif source == SOURCE_COPY:
                 return await self.async_step_copy()
             else:
-                data = starter_catalog(self.hass.config.language) if source == SOURCE_STARTER else {}
+                data = {}
+                if source == SOURCE_STARTER:
+                    data = await self.hass.async_add_executor_job(read_starter_catalog, self.hass.config.language)
                 if result := await self._async_create_new(data, errors, placeholders):
                     return result
 

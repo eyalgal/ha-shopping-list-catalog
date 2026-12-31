@@ -11,7 +11,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.shopping_list_catalog.const import DOMAIN, STARTER_CATALOGS, starter_catalog
+from custom_components.shopping_list_catalog.catalog import count_products, read_starter_catalog, validate_catalog
+from custom_components.shopping_list_catalog.const import DOMAIN
+from custom_components.shopping_list_catalog.matching import catalog_index
 
 from .conftest import CATALOG, write_json
 
@@ -37,9 +39,9 @@ async def test_starter_catalog(hass: HomeAssistant, config_dir: Path) -> None:
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Trader Joe's"
     assert result["data"] == {"path": "shopping_catalogs/trader_joes.json"}
-    assert json.loads((config_dir / "shopping_catalogs" / "trader_joes.json").read_text()) == STARTER_CATALOGS["en"]
+    assert json.loads((config_dir / "shopping_catalogs" / "trader_joes.json").read_text()) == read_starter_catalog("en")
     await hass.async_block_till_done()
-    assert hass.states.get("sensor.shopping_catalog_trader_joes").state == "5"
+    assert hass.states.get("sensor.shopping_catalog_trader_joes").state == "78"
 
 
 async def test_empty_catalog(hass: HomeAssistant, config_dir: Path) -> None:
@@ -53,12 +55,30 @@ async def test_starter_products_follow_the_home_assistant_language(hass: HomeAss
     hass.config.language = "nl"
     result = await _start(hass, "Albert Heijn", "starter")
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert json.loads((config_dir / "shopping_catalogs" / "albert_heijn.json").read_text()) == STARTER_CATALOGS["nl"]
-    assert starter_catalog("es-MX") == STARTER_CATALOGS["es"]
-    assert starter_catalog("pt-BR") == STARTER_CATALOGS["pt-br"]
-    assert starter_catalog("zh-Hant") == STARTER_CATALOGS["zh-hant"]
-    assert starter_catalog("ja") == STARTER_CATALOGS["en"]
-    assert {len(catalog) for catalog in STARTER_CATALOGS.values()} == {2}
+    saved = json.loads((config_dir / "shopping_catalogs" / "albert_heijn.json").read_text())
+    assert saved == read_starter_catalog("nl")
+    assert "Fruit" in saved
+    assert read_starter_catalog("es-MX") == read_starter_catalog("es")
+    assert read_starter_catalog("pt-BR") != read_starter_catalog("pt")
+    assert "水果" in read_starter_catalog("zh-Hant")
+    assert read_starter_catalog("ja") == read_starter_catalog("en")
+
+
+def test_every_language_has_a_complete_starter_catalog() -> None:
+    root = Path(__file__).parent.parent / "custom_components" / DOMAIN
+    languages = {path.stem for path in (root / "translations").glob("*.json")}
+    assert {path.stem for path in (root / "starters").glob("*.json")} == languages
+    english = read_starter_catalog("en")
+    for language in languages:
+        catalog = read_starter_catalog(language)
+        validate_catalog(catalog)
+        assert len(catalog) == len(english), language
+        assert count_products(catalog) >= count_products(english), language
+        # Every product and variant can be told apart on the list.
+        names, _products = catalog_index(catalog)
+        variants = sum(len(entry.get("types", [])) for entries in catalog.values() for entry in entries)
+        bare = {entry["title"] for entries in catalog.values() for entry in entries if "types" in entry}
+        assert len(names) == count_products(catalog) + variants, (language, bare)
 
 
 async def test_copy_from_another_catalog(hass: HomeAssistant, loaded_entry: MockConfigEntry, config_dir: Path) -> None:

@@ -7,28 +7,80 @@ import re
 import statistics
 import unicodedata
 from collections import defaultdict
+from collections.abc import Container
 from typing import Any
 
 from homeassistant.util import dt as dt_util
 
+from .units import CHINESE_UNITS, NAME_STARTING_UNITS, UNITS
+
 # A product not in the catalog must be bought on this many separate days to be offered.
 CANDIDATE_MIN_DAYS = 2
 
-_UNITS = (
-    r"pcs?|pieces?|packs?|packets?|rolls?|bottles?|cans?|jars?|boxe?s?|bags?|cartons?|tubs?|tubes?|loaf|loaves|"
-    r"bunch(?:es)?|heads?|dozens?|units?|servings?|slices?|kgs?|g|gr|grams?|lbs?|pounds?|oz|ounces?|l|liters?|"
-    r"litres?|ml|cl"
+# Phones type curly apostrophes and quotes, and Hebrew has its own, so they all count as the straight ones.
+_QUOTES = str.maketrans("\u2018\u2019\u02bc\u00b4\u05f3\u201c\u201d\u05f4", "'''''\"\"\"")
+# Acute, grave, and circumflex accents are mixed up in loan words such as crème and café. Other marks make
+# letters of their own, such as the Swedish å and ö, so mål and mal stay different.
+_LOOSE_ACCENTS = {"\u0300", "\u0301", "\u0302"}
+
+
+def fold_spelling(text: str) -> str:
+    """Drop acute, grave, and circumflex accents and straighten quotes, so crème and creme are the same."""
+    decomposed = unicodedata.normalize("NFD", text.translate(_QUOTES))
+    return unicodedata.normalize("NFC", "".join(char for char in decomposed if char not in _LOOSE_ACCENTS))
+
+
+def _alternatives(units: list[str]) -> str:
+    return "|".join(dict.fromkeys(form for unit in units for form in (unit, fold_spelling(unit))))
+
+
+_UNIT = rf"(?:{_alternatives(UNITS)})\.?"
+_CHINESE_UNIT = rf"(?:{_alternatives(CHINESE_UNITS)})"
+_AMOUNT_LAST = (
+    # "Milk (2)", "Milk (4 bottles)", "牛奶（2瓶）"
+    re.compile(
+        rf"^(?P<name>.*?)\s*[(（](?P<qty>\d+)(?:\s+[^()（）]+|\s*(?:{_UNIT}|{_CHINESE_UNIT}))?[)）]$", re.IGNORECASE
+    ),
+    # "Milk 2", "Chuck roast 2 lbs"
+    re.compile(rf"^(?P<name>.*?\S)\s+(?P<qty>\d+)\s*(?:{_UNIT})?\.?$", re.IGNORECASE),
+    # "牛奶2瓶"
+    re.compile(rf"^(?P<name>.*?\S)\s*(?P<qty>\d+)\s*{_CHINESE_UNIT}$"),
 )
-_PARENTHESES = re.compile(r"^(?P<name>.*?)\s*\((?P<qty>\d+)(?:\s+[^()]+)?\)$")
-_TRAILING = re.compile(rf"^(?P<name>.*?\S)\s+(?P<qty>\d+)\s*(?:{_UNITS})?\.?$", re.IGNORECASE)
+# "2 milk", "2x milk", "2 kg tomatoes", "2 botellas de leche", "2瓶牛奶"
+_AMOUNT_FIRST = re.compile(
+    rf"^(?P<qty>[1-9]\d*)(?P<times>\s*[x×](?=\s))?\s*"
+    rf"(?P<rest>(?:(?P<unit>{_UNIT})\s+(?P<link>(?:of|de|di)\s+|d')?|(?P<chinese>{_CHINESE_UNIT})\s*|(?<=\s))"
+    rf"(?P<name>\S.*))$",
+    re.IGNORECASE,
+)
 
 
-def split_quantity(summary: str) -> tuple[str, int]:
-    """Split "Milk (2)", "Milk (4 bottles)", "Milk 2", or "Chuck roast 2 lbs" into name and quantity."""
-    text = " ".join(summary.split())
-    for pattern in (_PARENTHESES, _TRAILING):
-        if (match := pattern.match(text)) and match["name"].strip(" -"):
-            return match["name"].strip(" -"), max(1, int(match["qty"]))
+def split_quantity(summary: str, known: Container[str] = ()) -> tuple[str, int]:
+    """Split "Milk (2)", "Milk 2", "Chuck roast 2 lbs", or "2 kg tomatoes" into name and quantity.
+
+    known holds the match keys of the catalog's products. An amount in front can be part of the name, as in
+    "7 up", so without a clear unit it only counts when the rest is a known product.
+    """
+    text = unicodedata.normalize("NFC", " ".join(summary.split()))
+    if match_key(text) in known:
+        return text, 1
+    # Straightening quotes keeps the length, so the positions also fit the original text.
+    straight = text.translate(_QUOTES)
+    for pattern in _AMOUNT_LAST:
+        if (match := pattern.match(straight)) and (name := text[slice(*match.span("name"))].strip(" -")):
+            return name, max(1, int(match["qty"]))
+    if (match := _AMOUNT_FIRST.match(straight)) is None:
+        return text, 1
+    name = text[slice(*match.span("name"))]
+    # "2 kg de Cecco" is a brand, and "2 can openers" is two of "Can openers".
+    linked = text[match.start("link") :] if match["link"] else name
+    for reading in (name, linked, text[match.start("rest") :]):
+        if match_key(reading) in known:
+            return reading, int(match["qty"])
+    unit = (match["unit"] or "").rstrip(".").lower()
+    english_link = (match["link"] or "").strip().lower() == "of"
+    if match["times"] or match["chinese"] or (unit and (english_link or unit not in NAME_STARTING_UNITS)):
+        return name, int(match["qty"])
     return text, 1
 
 
@@ -42,20 +94,9 @@ def _singular(word: str) -> str:
     return word[:-1] if word.endswith("s") else word
 
 
-# Acute, grave, and circumflex accents are mixed up in loan words such as crème and café. Other marks make
-# letters of their own, such as the Swedish å and ö, so mål and mal stay different.
-_LOOSE_ACCENTS = {"\u0300", "\u0301", "\u0302"}
-
-
-def fold_accents(text: str) -> str:
-    """Drop acute, grave, and circumflex accents, so crème and creme are the same."""
-    decomposed = unicodedata.normalize("NFD", text)
-    return unicodedata.normalize("NFC", "".join(char for char in decomposed if char not in _LOOSE_ACCENTS))
-
-
 def match_key(name: str) -> str:
-    """Compare names ignoring case, spacing, simple plurals, and acute, grave, and circumflex accents."""
-    return " ".join(_singular(word) for word in fold_accents(name.lower()).replace(" - ", " | ").split())
+    """Compare names ignoring case, spacing, simple plurals, loose accents, and the kind of quotes."""
+    return " ".join(_singular(word) for word in fold_spelling(name.lower()).replace(" - ", " | ").split())
 
 
 def _variants(types: Any) -> list[str]:
@@ -101,7 +142,7 @@ def canonical_purchases(purchases: list[dict[str, Any]], names: dict[str, str]) 
     """Purchases with quantities split out and names matched to the catalog where possible."""
     result = []
     for purchase in purchases:
-        name, quantity = split_quantity(purchase["name"])
+        name, quantity = split_quantity(purchase["name"], names)
         if quantity == 1:
             quantity = purchase.get("quantity", 1)
         result.append({**purchase, "name": names.get(match_key(name), name), "quantity": quantity})

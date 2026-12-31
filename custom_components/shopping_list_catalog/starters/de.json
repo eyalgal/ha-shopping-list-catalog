@@ -1,0 +1,102 @@
+{
+  "Obst": [
+    {"title": "Apfel", "types": ["Gala", "Granny Smith"]},
+    {"title": "Banane"},
+    {"title": "Orange"},
+    {"title": "Zitrone"},
+    {"title": "Birne"},
+    {"title": "Trauben"},
+    {"title": "Erdbeeren"},
+    {"title": "Heidelbeeren"},
+    {"title": "Avocado"}
+  ],
+  "Gemüse": [
+    {"title": "Tomaten"},
+    {"title": "Gurke"},
+    {"title": "Karotten"},
+    {"title": "Zwiebeln"},
+    {"title": "Knoblauch"},
+    {"title": "Kartoffeln"},
+    {"title": "Paprika"},
+    {"title": "Salat"},
+    {"title": "Brokkoli"},
+    {"title": "Champignons"},
+    {"title": "Spinat"},
+    {"title": "Zucchini"}
+  ],
+  "Backwaren": [
+    {"title": "Brot"},
+    {"title": "Brötchen"},
+    {"title": "Toastbrot"},
+    {"title": "Croissants"}
+  ],
+  "Milchprodukte und Eier": [
+    {"title": "Milch"},
+    {"title": "Milch", "subtitle": "Laktosefrei"},
+    {"title": "Eier"},
+    {"title": "Butter"},
+    {"title": "Käse"},
+    {"title": "Joghurt"},
+    {"title": "Sahne"},
+    {"title": "Frischkäse"}
+  ],
+  "Fleisch und Fisch": [
+    {"title": "Hähnchen", "types": ["Brust", "Schenkel"]},
+    {"title": "Hackfleisch"},
+    {"title": "Würstchen"},
+    {"title": "Schinken"},
+    {"title": "Lachs"}
+  ],
+  "Vorräte": [
+    {"title": "Nudeln"},
+    {"title": "Reis"},
+    {"title": "Mehl"},
+    {"title": "Zucker"},
+    {"title": "Salz"},
+    {"title": "Pfeffer"},
+    {"title": "Olivenöl"},
+    {"title": "Essig"},
+    {"title": "Dosentomaten"},
+    {"title": "Thunfisch"},
+    {"title": "Bohnen"},
+    {"title": "Haferflocken"},
+    {"title": "Honig"},
+    {"title": "Erdnussbutter"},
+    {"title": "Ketchup"},
+    {"title": "Senf"}
+  ],
+  "Tiefkühl": [
+    {"title": "Tiefkühlgemüse"},
+    {"title": "Pizza"},
+    {"title": "Pommes frites"},
+    {"title": "Eis"}
+  ],
+  "Snacks": [
+    {"title": "Chips"},
+    {"title": "Schokolade"},
+    {"title": "Kekse"},
+    {"title": "Nüsse"}
+  ],
+  "Getränke": [
+    {"title": "Wasser"},
+    {"title": "Kaffee"},
+    {"title": "Tee"},
+    {"title": "Orangensaft"},
+    {"title": "Limonade"}
+  ],
+  "Haushalt": [
+    {"title": "Toilettenpapier"},
+    {"title": "Küchenrolle"},
+    {"title": "Spülmittel"},
+    {"title": "Waschmittel"},
+    {"title": "Müllbeutel"},
+    {"title": "Schwämme"}
+  ],
+  "Körperpflege": [
+    {"title": "Zahnpasta"},
+    {"title": "Shampoo"},
+    {"title": "Seife"},
+    {"title": "Deo"},
+    {"title": "Taschentücher"}
+  ]
+}

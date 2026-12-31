@@ -86,7 +86,7 @@ def learn_walk_order(purchases: list[dict[str, Any]], catalog: dict[str, Any] | 
     for trip in _trips(purchases):
         seen: list[tuple[str, str]] = []
         for purchase in trip:
-            name, _quantity = split_quantity(purchase["name"])
+            name, _quantity = split_quantity(purchase["name"], products)
             product = products.get(match_key(name)) or products.get(match_key(name.split(" - ", 1)[0]))
             if product and product not in seen:
                 seen.append(product)

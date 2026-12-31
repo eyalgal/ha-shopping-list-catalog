@@ -75,6 +75,17 @@ def encode_catalog(data: dict[str, Any]) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
+def read_starter_catalog(language: str | None) -> dict[str, Any]:
+    """The starter products in a language, or its base language such as nl for nl-BE, else English.
+
+    Product names are stored as written, so a new catalog starts in the language of Home Assistant.
+    """
+    files = {path.stem.lower(): path for path in (Path(__file__).parent / "starters").glob("*.json")}
+    code = (language or "").lower().replace("_", "-")
+    path = files.get(code) or files.get(code.split("-")[0]) or files["en"]
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def resolve_catalog_path(config_dir: str, value: str) -> Path:
     """Resolve a user path, which must be a .json file inside the config directory."""
     root = Path(config_dir).resolve()
