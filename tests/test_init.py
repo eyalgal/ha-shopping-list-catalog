@@ -9,11 +9,12 @@ from pathlib import Path
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant_custom_component.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant_custom_component.typing import WebSocketGenerator
 
-from custom_components.shopping_list_catalog.const import SCAN_INTERVAL
+from custom_components.shopping_list_catalog.const import DOMAIN, SCAN_INTERVAL
 
 from .conftest import CATALOG, write_json
 
@@ -26,6 +27,26 @@ async def test_sensor_exposes_catalog(hass: HomeAssistant, loaded_entry: MockCon
     assert state.attributes["catalog"] == CATALOG
     assert state.attributes["friendly_name"] == "Trader Joe's catalog"
     assert state.attributes["unit_of_measurement"] == "products"
+
+
+async def test_sensor_names_follow_the_server_language_and_entity_ids_do_not(
+    hass: HomeAssistant, config_dir: Path
+) -> None:
+    hass.config.language = "nl"
+    path = "shopping_catalogs/trader_joes.json"
+    write_json(config_dir / path, CATALOG)
+    entry = MockConfigEntry(domain=DOMAIN, title="Trader Joe's", data={"path": path}, unique_id=path)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get(ENTITY).attributes["friendly_name"] == "Catalogus Trader Joe's"
+    assert hass.states.get(f"{ENTITY}_suggested").attributes["friendly_name"] == "Suggesties Trader Joe's"
+
+    # A name or entity ID the user chose is kept.
+    er.async_get(hass).async_update_entity(ENTITY, name="Groceries", new_entity_id="sensor.groceries")
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.groceries").attributes["friendly_name"] == "Groceries"
 
 
 async def test_unrecorded_catalog_attribute(hass: HomeAssistant, loaded_entry: MockConfigEntry) -> None:
