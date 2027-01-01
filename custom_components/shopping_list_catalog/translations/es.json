@@ -59,6 +59,16 @@
       }
     }
   },
+  "entity": {
+    "sensor": {
+      "catalog": {
+        "name": "Catálogo {title}"
+      },
+      "suggestions": {
+        "name": "Sugerencias {title}"
+      }
+    }
+  },
   "selector": {
     "source": {
       "options": {

@@ -59,6 +59,16 @@
       }
     }
   },
+  "entity": {
+    "sensor": {
+      "catalog": {
+        "name": "{title} 目录"
+      },
+      "suggestions": {
+        "name": "{title} 建议"
+      }
+    }
+  },
   "selector": {
     "source": {
       "options": {

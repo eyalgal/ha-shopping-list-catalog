@@ -35,6 +35,8 @@ class CatalogSensor(SensorEntity):
     """Product count, with the whole catalog in the catalog attribute."""
 
     _attr_should_poll = False
+    _attr_has_entity_name = True
+    _attr_translation_key = "catalog"
     _attr_icon = "mdi:cart-variant"
     _attr_native_unit_of_measurement = "products"
     # Large catalogs exceed the recorder's attribute size limit.
@@ -44,7 +46,7 @@ class CatalogSensor(SensorEntity):
         self._store: CatalogStore = entry.runtime_data.catalog
         self._history = entry.runtime_data.history
         self._attr_unique_id = entry.entry_id
-        self._attr_name = f"{entry.title} catalog"
+        self._attr_translation_placeholders = {"title": entry.title}
         self.entity_id = f"sensor.{catalog_object_id(entry.title)}"
 
     async def async_added_to_hass(self) -> None:
@@ -82,6 +84,8 @@ class SuggestionsSensor(SensorEntity):
     """How many products are due, with the details in the items attribute."""
 
     _attr_should_poll = False
+    _attr_has_entity_name = True
+    _attr_translation_key = "suggestions"
     _attr_icon = "mdi:cart-heart"
     _attr_native_unit_of_measurement = "products"
     _unrecorded_attributes = frozenset({"items"})
@@ -89,7 +93,7 @@ class SuggestionsSensor(SensorEntity):
     def __init__(self, entry: CatalogConfigEntry) -> None:
         self._history = entry.runtime_data.history
         self._attr_unique_id = f"{entry.entry_id}_suggestions"
-        self._attr_name = f"{entry.title} suggestions"
+        self._attr_translation_placeholders = {"title": entry.title}
         self.entity_id = f"sensor.{catalog_object_id(entry.title)}_suggested"
 
     async def async_added_to_hass(self) -> None:
